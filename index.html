@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffbdab">
-<meta name="description" content="Игра «Сухой глаз». Лови взгляд, капай капли, смахивай пыльцу с ресниц и ставь рекорды.">
+<meta name="description" content="Игра «Сухой глаз». Спаси четырёх героев, от Искорки до четырёхглазого Квазара. Лови звёзды, моргай и снимай чары Забылочкой.">
 <title>Сухой глаз • Игра</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M20 3Q3 24 3 29a17 17 0 1 0 34 0Q37 23 20 3' fill='%2347d8ff' stroke='%23432b47' stroke-width='4'/%3E%3Cellipse cx='13' cy='26' rx='3' ry='6' fill='white'/%3E%3C/svg%3E">
 <!-- Embedded font and license
@@ -315,13 +315,115 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
 }
 @media(max-height:690px) and (max-aspect-ratio:9/10){#notice{top:23.4%;font-size:14px}}
 @media(max-width:360px){.tool span{font-size:3.28vw}#extras button{font-size:13px}}
+/* Карта, задания, шкалы и инструменты приключения */
+#route,#questBar,#repeat{position:absolute;border:2.6px solid var(--ink);border-radius:4em;display:flex;align-items:center;justify-content:center;gap:.45em;background:linear-gradient(#fffcf1,#ffe6c8);padding:.4em .89em;min-height:2.42em;line-height:1.18;font-size:clamp(14px,min(1.31vw,2.13vh),21px);box-shadow:0 3px 0 var(--ink),inset 0 -3px #c773573b;white-space:nowrap;color:var(--ink);-webkit-text-stroke:.022em currentColor}
+#route,#questBar{top:max(calc(var(--top) + clamp(54px,5vw,90px) + 1.38vh),calc(env(safe-area-inset-top) + 76px))}
+#route{left:max(var(--side),env(safe-area-inset-left));padding-left:.7em}
+#route svg{width:1.24em;height:1.24em}
+#questBar{right:max(var(--side),env(safe-area-inset-right));padding:.26em .32em .26em .85em;pointer-events:none}
+#progress{border-radius:2em;font-size:.92em;line-height:1.1;background:#91e7ff;border:2px solid var(--ink);padding:.17em .5em}
+#questBar.sick #progress{background:#ffadc0}
+#questBar.go #progress{background:#9dffab}
+#repeat{background:linear-gradient(#fffab6,#ffcf6d);font-size:clamp(13px,min(1.2vw,2.08vh),19px);right:var(--side);top:23%;min-height:2.5em}
+#charm{background:linear-gradient(#fff4ff,#f0dcff);box-shadow:inset 0 -.29em #d5a0e9,inset 0 .19em white,var(--edge)}
+#charm[aria-pressed=true]{background:linear-gradient(#ffef9e,#ffbe52);box-shadow:inset 0 -.29em #eb8551,inset 0 .19em white,var(--edge)}
+#charm span{font-size:1.1em}
+#stock{position:absolute;top:-.55em;right:-.5em;min-width:1.73em;height:1.73em;padding:0 .2em;border-radius:1em;background:#ffdb61;border:2.5px solid var(--ink);font-size:1.2em;place-items:center;display:grid;z-index:2}
+#charm.needed:before{display:none}
+#charm.needed{background:linear-gradient(#fff6c2,#ffe07c)}
+#charm.needed #stock{background:#8effbf}
+#cursor.magic svg{transform:translate(-68%,-35%) rotate(-73deg)}
+#world:is([data-level="3"],[data-level="4"]) #hint,#world[data-level="2"] #hint{color:#fffaf0;text-shadow:0 2px 2px #301736;letter-spacing:.007em;background:#2b173fdb;border:2px solid #ffeedaa6;border-radius:1.8em;padding:.35em 1.12em .4em;line-height:1.2;min-height:2.18em}
+#world[data-level="2"] #hint{color:#48223a;background:#fff8e9d9;border-color:#8139548c;text-shadow:none}
+#world:is([data-level="3"],[data-level="4"]) #hint #mouse{color:var(--ink)}
+#world[data-level="2"] #hint,#world[data-level="4"] #hint,#world[data-level="3"] #hint{max-width:92vw}
+#world:is([data-level="3"],[data-level="4"]) h1{filter:drop-shadow(0 0 .27em #ffe9e457)}
+#notice{z-index:2;max-width:53vw;top:12.5%}
+#world:is([data-level="3"],[data-level="4"]) #notice{top:10.6%;font-size:clamp(15px,2.13vh,23px)}
+#world.demonstration :is(#route,#questBar,#repeat){display:none}
+#dialog,#dialog.over{width:29em}
+#faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.46em;margin:.66em auto .81em}
+#faces button{border-radius:1.02em;padding:0 0 .45em;gap:.36em;position:relative;border-width:2.35px}
+#faces canvas{display:block;width:100%;aspect-ratio:1.39;position:static;border-radius:.9em .9em .12em .12em;height:auto}
+#faces span{font-size:.85em}
+#faces button[aria-pressed=true]{background:linear-gradient(#d4fff5,#88e4ff);box-shadow:0 3px 0 #482039,inset 0 -4px #478aff}
+#faces .solved:after{content:"✓";position:absolute;top:-.55em;right:-.3em;background:#8fffc3;border-radius:50%;border:2px solid var(--ink);width:1.36em;height:1.36em;line-height:1.33}
+#faces .next{outline:3px solid #ffae3d;outline-offset:1px}
+#mapTitle{font-size:1.08em}
+#mapLink,#free{font-size:.91em;min-height:2.7em;border-width:2.2px;padding:.46em .93em .61em;margin:.76em auto .87em;border-radius:1.24em}
+#mapLink{background:linear-gradient(#fffceb,#ffdc80)}
+#free{background:linear-gradient(#fffdff,#efdaff);box-shadow:inset 0 -4px #d5b3e5,0 3px var(--ink)}
+#nextLevel,#dialog.over #nextLevel{background:linear-gradient(#beffda,#73edc3);box-shadow:inset 0 -.3em #4ac6ab,inset 0 .24em #e9ffed,var(--edge)}
+#dialog.over #nextLevel:not([hidden])~#again{background:linear-gradient(#fffdf3,#fff1d9);box-shadow:inset 0 -.25em #f5d7bc,inset 0 .17em white,var(--edge)}
+#winText{margin:.8em auto;color:#793664;line-height:1.2}
+#gameSummary{font-size:.92em}
+#how>p{margin:.54em 0}
+#dialog:has(#how:not([hidden])) .actions{position:sticky;bottom:-1.5em;background:linear-gradient(#fff2df00,#fff2df 15%);padding:.58em .15em 1em;margin-bottom:-.81em}
+@media(min-aspect-ratio:9/10) and (max-height:760px){
+ #route,#questBar{top:calc(var(--top) + max(44px,6.9vh) + 1.3vh)}
+ #route,#questBar,#repeat{font-size:clamp(12px,2.17vh,16px);min-height:2.12em}
+ #world:not([data-level="1"]) .controls{gap:1em;bottom:max(2.9vh,calc(env(safe-area-inset-bottom) + 8px))}
+ #world:not([data-level="1"]) #hint{font-size:max(13px,1.29em)}
+}
+@media(max-width:850px) and (min-aspect-ratio:9/10){
+ .tool{width:min(12vw,7.1em)}
+ .tool span{font-size:min(1.91vw,1.25em)}
+ #charm span{font-size:min(1.68vw,1.1em)}
+ #notice{max-width:46vw}
+ #route,#questBar,#repeat{font-size:clamp(11px,1.6vw,14px)}
+ #repeat{top:24%}
+}
+@media(min-aspect-ratio:9/10) and (max-height:540px){
+ #route,#questBar,#repeat{font-size:clamp(11px,3.1vh,14px);padding:.24em .57em;min-height:2.13em;border-width:2px}
+ #questBar{padding-right:.25em}
+ #progress{padding:.14em .32em}
+ #route,#questBar{top:max(14.4vh,51px)}
+ #repeat{top:26%}
+ .tool{width:min(12.3vw,12em);height:5.26em}
+ .tool span{font-size:clamp(11px,1.54vw,14px)}
+ #charm span{font-size:clamp(10px,1.42vw,13px)}
+ .tool svg{width:3.35em;height:3.35em}
+ #world:not([data-level="1"]) #hint,#hint{font-size:13px;min-height:1.5em;padding:.18em .85em}
+ #notice,#world:is([data-level="3"],[data-level="4"]) #notice{top:14%;font-size:12px;padding:.22em .86em;max-width:42vw}
+ #world .controls{gap:.8em;bottom:max(2.65vh,8px)}
+ #faces{max-width:21em}
+}
+@media(max-height:540px) and (min-aspect-ratio:9/10) and (max-width:900px){.tool span{display:none}.tool svg{width:4.11em;height:4.11em}}
+@media(max-width:760px) and (max-aspect-ratio:9/10),(max-aspect-ratio:3/4){
+ #route,#questBar,#repeat{font-size:clamp(11px,3.21vw,16px);border-width:2px;gap:.33em;padding:.34em .68em;min-height:2.55em}
+ #questBar{padding-right:.21em}
+ #route,#questBar{top:max(calc(2.5vh + 8.5vh + 4.2em),calc(env(safe-area-inset-top) + 10.3em))}
+ #repeat{top:61%;right:50%;transform:translateX(50%)}
+ #notice,#world:is([data-level="3"],[data-level="4"]) #notice{max-width:91vw;font-size:clamp(13px,3.72vw,19px);top:26%}
+ #world:not(.free) .tool{width:min(17.55vw,8em);height:min(20.7vw,8em);padding-bottom:.57em}
+ #world:not(.free) .tool span{font-size:min(2.98vw,1.16em)}
+ #world:not(.free) #charm span{font-size:min(2.55vw,1em)}
+ #world:not(.free) .tools{gap:1.55vw}
+ #world:not(.free) .tool svg{width:min(12vw,5em);height:min(12vw,5em)}
+ #world:not([data-level="1"]) #hint{font-size:min(3.7vw,1.36em);white-space:normal}
+ #faces{gap:.34em}
+ #faces span{font-size:min(3.28vw,.88em)}
+ #faces button{border-width:2px}
+ #world:not([data-level="1"]) .controls{gap:1.05em}
+}
+@media(max-height:740px) and (max-aspect-ratio:9/10){
+ #route,#questBar{top:max(19.15vh,calc(10.5vh + 4.5em))}
+ #notice,#world:is([data-level="3"],[data-level="4"]) #notice{top:26.5%;font-size:13px;padding:.27em .7em}
+ #repeat{top:62%}
+ #hint{font-size:min(3.8vw,14px);min-height:2em}
+ #world .controls{gap:.75em;bottom:max(10.85vh,calc(env(safe-area-inset-bottom) + 4.75em))}
+}
+@media(max-height:550px) and (max-aspect-ratio:9/10){
+ #route,#questBar{top:max(20.8vh,109px)}
+ #notice,#world:is([data-level="3"],[data-level="4"]) #notice{top:27%}
+}
 
 </style>
 </head>
 <body>
 <main id="world">
 <canvas id="skin" aria-hidden="true"></canvas>
-<canvas id="scene" aria-label="Игровое поле с глазом. Пробел для капель, клавиша 2 и стрелки для щёточки, 3 для маски, 4 для моргания." role="img"></canvas>
+<canvas id="scene" aria-label="Игровое поле с глазом. Пробел для капель, клавиша 2 и стрелки для щёточки, 3 для маски, 4 для моргания, 5 для Забылочки. Q, W, E, R для выбора глаза." role="img"></canvas>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
 <linearGradient id="aqua" x2="0" y2="1">
@@ -419,6 +521,21 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
  <path d="M8.5 10C9 1 25 2 24 11C23 17 16 15 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.6"/>
  <circle cx="16" cy="26" r="2.8" fill="currentColor"/>
 </symbol>
+<symbol id="charmIcon" viewBox="0 0 84 84">
+ <g stroke="#42253e" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M12 63L46 29Q55 21 62 32L24 74Q11 82 8 71Q7 66 12 63Z" fill="url(#lilac)"/>
+ <path d="M19 57L29 67 M30 47L40 56" fill="none" stroke="#75418d" stroke-width="3.2"/>
+ <path d="M45 8Q46 2 51 6L60 15L74 12Q79 10 78 17L72 31L80 41Q85 47 77 48L63 49L56 61Q53 66 50 60L44 46L30 43Q24 41 28 36L38 25Z" fill="url(#gold)"/>
+ <path d="M37 37L46 29L47 16 M56 48L61 41L72 41" fill="none" stroke="#fffbb3" stroke-width="4.4"/>
+ <path d="M54 19Q54 31 67 30Q55 32 54 43Q53 31 43 31Q53 31 54 19Z" fill="#fff" stroke="none"/>
+ <path d="M15 15Q15 25 24 26Q15 27 15 37Q14 27 5 26Q14 25 15 15Z M69 58Q69 67 78 68Q69 69 69 78Q68 69 59 68Q68 67 69 58Z" fill="#e7fcff" stroke-width="2.5"/>
+ </g>
+</symbol>
+<symbol id="mapIcon" viewBox="0 0 36 36">
+ <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 8L13 4L23 8L32 4V28L23 32L13 28L4 32Z M13 4V28 M23 8V32"/>
+ </g>
+</symbol>
 </defs>
 </svg>
 
@@ -450,6 +567,9 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
   <button type="button" class="circle" id="pause" title="Пауза (Esc)" aria-label="Пауза"><svg aria-hidden="true"><use href="#pauseIcon"/></svg></button>
  </nav>
 </header>
+<button id="route" type="button" aria-label="Выбрать героя" title="Выбрать героя (L)"><svg aria-hidden="true"><use href="#mapIcon"/></svg><span id="routeName">1/4 · Искорка</span></button>
+<div id="questBar" role="status"><span id="questName">Один глаз</span><span id="progress">0/2</span></div>
+<button id="repeat" type="button" hidden>Повторить вспышки</button>
 <section class="controls" aria-label="Уход за глазом">
  <div id="hint">
   <svg id="mouse" viewBox="0 0 24 32" aria-hidden="true">
@@ -464,6 +584,7 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
   <button type="button" class="tool" id="brush" aria-label="Щёточка" aria-pressed="false" title="Щёточка (2)"><svg aria-hidden="true"><use href="#brushIcon"/></svg><span>Щёточка</span><b id="dustNum" hidden></b></button>
   <button type="button" class="tool" id="mask" aria-label="Маска для отдыха" aria-pressed="false" title="Надеть маску (3)"><svg aria-hidden="true"><use href="#sleepIcon"/></svg><span id="maskName">Маска</span></button>
   <button type="button" class="tool" id="blink" aria-label="Моргнуть" title="Моргнуть (4)"><svg aria-hidden="true"><use href="#blinkIcon"/></svg><span>Моргнуть</span></button>
+  <button type="button" class="tool" id="charm" aria-label="Забылочка" aria-pressed="false" title="Забылочка (5)"><svg aria-hidden="true"><use href="#charmIcon"/></svg><span>Забылочка</span><b id="stock">0</b></button>
  </div>
  <button type="button" id="exitDemo" hidden>Завершить показ</button>
 </section>
@@ -476,22 +597,37 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
 <dialog id="dialog" aria-labelledby="title">
  <h2 id="title">Пауза</h2>
  <div class="stats"><svg aria-hidden="true"><use href="#starIcon"/></svg> <span id="total">0</span><span class="record" id="record">Рекорд 0</span></div>
+ <p id="winText" hidden></p>
+ <div id="map" hidden>
+  <p id="mapTitle">Выбери героя</p>
+  <div id="faces"><button id="face1" type="button" aria-label="Уровень 1. Искорка"><canvas id="portrait1" width="220" height="158"></canvas><span>Искорка</span></button><button id="face2" type="button" aria-label="Уровень 2. Мира"><canvas id="portrait2" width="220" height="158"></canvas><span>Мира</span></button><button id="face3" type="button" aria-label="Уровень 3. Оракул"><canvas id="portrait3" width="220" height="158"></canvas><span>Оракул</span></button><button id="face4" type="button" aria-label="Уровень 4. Квазар"><canvas id="portrait4" width="220" height="158"></canvas><span>Квазар</span></button></div>
+  <button id="free" type="button">Свободная игра</button>
+ </div>
+ <button id="mapLink" type="button" hidden>Выбрать героя</button>
  <div id="extras">
   <button type="button" id="demoButton">Послушать глазик · 18 с</button>
   <button type="button" id="speech" aria-pressed="true">Голос включён</button>
  </div>
  <section id="how">
-  <p class="goal">От полной шкалы до нуля — ровно 5 минут без ухода. Секунда игры приносит одну звезду.</p>
+  <p class="goal">Пройди четыре уровня. В каждом нужно снять все чары и не дать ни одному глазу засохнуть.</p>
+  <small>Все болезни здесь вымышлены или показаны как игровые эффекты. Не повторяй действия на настоящих глазах.</small>
+  <p><b>Конъюнктивит</b> · Попади каплями в трёх розовых вредин.</p>
+  <p><b>Ячмень</b> · Дважды моргни на зелёный сигнал. Дождись нового кольца после первого успеха.</p>
+  <div><svg aria-hidden="true"><use href="#charmIcon"/></svg><p><b>Забылочка</b> · Волшебная палочка для тяжёлых чар. Коснись ею сияющих кристаллов. При затмении повтори порядок вспышек. Ошибка не забирает заряд.</p></div>
+  <p>Если за 30 секунд не справиться с ячменём или врединами, появится лёд. Сними его Забылочкой и продолжай с того же места.</p>
+  <p class="goal">Заряды дают за задания и попадание в звезду. За каждый оставшийся заряд на финише получишь 10 очков.</p>
+  <p class="goal">Сверху показан самый сухой глаз. У каждого глаза есть своя шкала. От полной шкалы до нуля — ровно 5 минут без ухода. Секунда игры приносит одну звезду.</p>
   <div><svg aria-hidden="true"><use href="#dropper"/></svg><p><b>Капли</b> · Зажми над глазом. Попади в золотую звезду, чтобы получить ещё 10 очков.</p></div>
   <div><svg aria-hidden="true"><use href="#brushIcon"/></svg><p><b>Щёточка</b> · Проведи по верхним ресницам. Каждая пылинка даёт 5 очков.</p></div>
   <div><svg aria-hidden="true"><use href="#sleepIcon"/></svg><p><b>Маска</b> · Восстанавливает влагу и защищает от порыва ветра.</p></div>
   <div><svg aria-hidden="true"><use href="#blinkIcon"/></svg><p><b>Моргнуть</b> · Успей, пока дует ветер. За защиту от пыльцы получишь 15 очков.</p></div>
   <p class="goal">Лови звёзды и защищай глаз подряд, чтобы умножить награду до трёх раз.</p>
-  <p id="keys">1–4 — инструменты · Пробел — капать<br>Стрелки — щёточка · Esc — пауза</p>
-  <small>Это игра. Не повторяй действия на настоящих глазах.</small>
+  <p id="keys">1–5 — инструменты · Пробел — капнуть<br>Стрелки — щёточка · Esc — пауза<br>Q, W, E, R — применить инструмент к глазу 1, 2, 3 или 4 · L — герои</p>
+  <p>Кнопка с картой открывает выбор героев и свободную игру без заданий.</p>
  </section>
  <p id="gameSummary" hidden></p>
  <div class="actions">
+  <button type="button" id="nextLevel" hidden>Дальше</button>
   <button type="button" id="resume">Продолжить</button>
   <button type="button" id="again">Начать заново</button>
  </div>
@@ -540,7 +676,7 @@ function resize(){
    c.setTransform(S*D,0,0,S*D,CX*D,CY*D);
    c.lineJoin=c.lineCap='round'
  }
- drawSkin(bg)
+ positionScene()
 }
 
 
@@ -688,9 +824,9 @@ function makeIris(){
  return c.canvas
 }
 const iris=makeIris();
-function drawIris(c,gx,gy,pupil,wet,t,shimmer){
+function drawIris(c,gx,gy,pupil,wet,t,shimmer,hue="blue"){
  c.save();c.translate(gx,gy);c.scale(1-.046*(gx/115)**2,1-.018*(gy/68)**2);
- c.drawImage(iris,-180,-180,360,360);
+ c.drawImage(variant(hue),-180,-180,360,360);
  const p=pupil;
  oval(c,0,0,p+17,p+17,rad(c,0,0,p+17,'#010821',[.81,'#0e1237'],[.87,'#12215ac9'],'#34269400'));
  oval(c,0,0,p+2,p+2,lineG(c,0,-p,0,p,'#181323','#12132d','#091430','#162554'),0,'#161329',2);
@@ -718,6 +854,21 @@ function drawIris(c,gx,gy,pupil,wet,t,shimmer){
  gem(c,-124,36,5.6+1.65*cos(t*2), '#e0ffffef',-.12);
  if(shimmer>0){c.globalAlpha=shimmer;gem(c,-19,36,15,'#ffffff',.16);glow(c,-19,36,48,48,'#96ffff9c')}
  c.restore();c.restore()
+}
+// Текстура радужки остаётся детальной при любом масштабе.
+const irisBank={blue:iris};
+function variant(hue){
+ if(irisBank[hue])return irisBank[hue];
+ const c=surface(720);
+ c.drawImage(iris,0,0,720,720);
+ const im=c.getImageData(0,0,720,720),a=im.data;
+ for(let i=0;i<a.length;i+=4){
+   const r=a[i],g=a[i+1],b=a[i+2];
+   if(hue==='violet'){a[i]=.62*b+.41*g;a[i+1]=.47*r+.47*g;a[i+2]=b*1.12}
+   if(hue==='sun'){a[i]=b*1.19;a[i+1]=.92*g+.31*r;a[i+2]=.54*r+.21*b}
+   if(hue==='aqua'){a[i]=.73*r;a[i+1]=b;a[i+2]=g*.8+r*.13}
+ }
+ c.putImageData(im,0,0);return irisBank[hue]=c.canvas
 }
 
 
@@ -965,9 +1116,9 @@ function lashes(c,up,down,open,brushed){
  }
 }
 // Два слоя для устойчивого открытого положения. При моргании геометрия строится заново.
-let savedEye;
+const eyeCache=[];
 function steadyEye(c,v){
- const scale=min(2.6,S*D),tone=round(v.wet*14);
+ const scale=min(2.6,v.scale*D),tone=round(v.wet*14);let savedEye=eyeCache[v.slot];
  if(!savedEye||scale!==savedEye.scale||tone!==savedEye.tone){
    const {up,down}=v.lids;
    const layer=()=>{
@@ -980,12 +1131,12 @@ function steadyEye(c,v){
    const path=openingPath(up,down);
    top.save();top.clip(path);contact(top,up,down,v.wet,0);top.restore();
    lashes(top,up,down,1,()=>0);
-   savedEye={scale,tone,path,base:base.canvas,top:top.canvas};
+   eyeCache[v.slot]=savedEye={scale,tone,path,base:base.canvas,top:top.canvas};
  }
  const blit=img=>c.drawImage(img,-500,-300,img.width/scale,img.height/scale);
  blit(savedEye.base);
  c.save();c.clip(savedEye.path);
- drawIris(c,v.gx,v.gy,v.pupil,v.wet,v.t,v.flash);
+ drawIris(c,v.gx,v.gy,v.pupil,v.wet,v.t,v.flash,v.hue);
  if(v.flash>.001){c.globalAlpha=v.flash;glow(c,0,134,449,198,'#6affffbd')}
  c.restore();blit(savedEye.top)
 }
@@ -995,7 +1146,7 @@ function paintEye(c,v){
  tiredSkin(c,v);eyelidShadows(c,up,down,v.open,v.wet);
  if(v.open>.001){
    c.save();white(c,up,down,v.wet,v.flash,v.t);
-   drawIris(c,v.gx,v.gy,v.pupil,v.wet,v.t,v.flash);
+   drawIris(c,v.gx,v.gy,v.pupil,v.wet,v.t,v.flash,v.hue);
    dryFilm(c,v);contact(c,up,down,v.wet,v.flash);c.restore()
  }
  lashes(c,up,down,v.open,v.brushed);
@@ -1019,10 +1170,10 @@ function drop(c,x,y,r,squash=1){
  draw(c,'M-.63 .49 Q-.12 1.17 .47 .55 Q-.15 .9 -.63 .49','#f0ffff');
  c.restore()
 }
-function drawDust(c,d,up,t){
+function drawDust(c,d,up,t,scale=S){
  const [x,y]=dustPos(d,up);
  c.save();c.translate(x,y+sin(t*4+d.u*10)*2);c.rotate(.32*sin(t*2+d.u));
- const a=ease((t-d.born)*3.6),r=(1+sin(t*3+d.u)*.05)*clamp(1/S**.6,1,1.6);
+ const a=ease((t-d.born)*3.6),r=(1+sin(t*3+d.u)*.05)*clamp(1/scale**.6,1,2.22);
  c.scale(a*r,a*r);
  glow(c,0,0,38,38,'#ffc23892');
  for(let j=0;j<9;j++){
@@ -1036,7 +1187,7 @@ function drawDust(c,d,up,t){
  c.restore()
 }
 function dustPos(d,up){const p=loc(up,d.u);return [p[0]+d.u*13,p[1]-32]}
-function sprinkle(c,p){
+function sprinkle(c,p,k=S,dir=1){
  const a=1-p.age/p.life;
  c.save();c.globalAlpha=clamp(a*2);
  if(p.type==='ring'){
@@ -1049,7 +1200,7 @@ function sprinkle(c,p){
    oval(c,p.x,p.y,r,r*1.2,'#5fd9ffe6',p.vx*.002,'#ebffffd6',r*.16);
    oval(c,p.x-.29*r,p.y-.35*r,r*.39,r*.46,'#fff')
  }else if(p.type==='text'){
-   c.translate(p.x,p.y);c.scale(max(1,.78/S),max(1,.78/S));
+   c.translate(p.x,p.y);c.scale(dir*max(1,.65/k),max(1,.65/k));
    c.textAlign='center';c.font='700 28px Nunito, sans-serif';c.lineWidth=7;c.strokeStyle='#45243e';c.fillStyle=p.color;
    c.strokeText(p.text,0,0);c.fillText(p.text,0,0)
  }
@@ -1061,7 +1212,7 @@ function drawSleep(c,time,t){
  c.save();c.globalAlpha=k;c.translate(0,reduced.matches?0:-(1-k)*214+4*sin(t*2.4));
  c.scale(.93+.07*k,.91+.09*k);c.rotate(-.046);
  const ink='#48243f',p='M-417 -12 C-427 -273 -201 -205 0 -196 C182 -199 411 -276 417 -18 C422 131 375 219 253 223 C111 229 96 182 0 182 C-108 182 -108 230 -255 222 C-370 215 -412 132 -417 -12Z';
- draw(c,'M-400 -67 L-2400 -186 L-2400 -104 L-400 3 M400 -67 L2400 -203 L2400 -125 L400 3',lineG(c,0,-94,0,-4,'#ae80ee','#e4adfc','#9450c5'),ink,8);
+ if(g.level===1)draw(c,'M-400 -67 L-2400 -186 L-2400 -104 L-400 3 M400 -67 L2400 -203 L2400 -125 L400 3',lineG(c,0,-94,0,-4,'#ae80ee','#e4adfc','#9450c5'),ink,8);
  c.save();c.translate(2,18);draw(c,p,'#aa475981');c.restore();
  draw(c,p,lineG(c,-30,-219,47,223,'#f6d0ff','#cfa2ff','#b37bef','#9255c7'),ink,9);
  c.save();c.scale(.95,.91);draw(c,p,null,'#784590a6',3.8);
@@ -1201,7 +1352,7 @@ const warnings=[[70,'mild'],[51,'oh'],[39,'sand'],[27,'hey'],[18,'stuck'],[10,'r
 function checkVoice(previous,now){
  for(const [edge,key] of warnings){
    if(previous>edge+1e-8&&now<=edge+1e-8&&!g.warned.has(edge)){
-     g.warned.add(edge);line(key,true);break
+     g.warned.add(edge);line(key==='sand'&&g.level>1?'ouch':key,true);break
    }
  }
 }
@@ -1215,6 +1366,232 @@ function afterRelief(previous){
 function syncVoiceSwitch(){
  $('speech').setAttribute('aria-pressed',String(voiceAllowed));put('speech',voiceAllowed?'Голос включён':'Голос выключен');
  put('demoButton',enabled&&voiceAllowed?'Послушать глазик · 18 с':'Показать сухость · 18 с')
+}
+
+
+// Система координат лица. Та же матрица применяется при рисовании и обработке нажатий.
+// Для каждого глаза заданы центр, масштаб, направление от слёзника к виску и тон радужки.
+const heroes=[
+ {name:'Искорка',sub:'Один глаз',layout:[[0,0,1,1,'blue']],quests:[['pink',0],['ice',0]]},
+ {name:'Мира',sub:'Два глаза',layout:[[-267,-27,.577,-1,'blue'],[267,-27,.577,1,'blue']],quests:[['stye',1],['pink',0],['ice',0,1]]},
+ {name:'Оракул',sub:'Три глаза',layout:[[-251,49,.536,-1,'violet'],[251,49,.536,1,'violet'],[0,-175,.453,1,'sun']],quests:[['pink',2],['stye',0],['ice',1],['eclipse',0,2]]},
+ {name:'Квазар',sub:'Четыре глаза',layout:[[-213,-129,.443,-1,'sun'],[213,-129,.443,1,'sun'],[-244,90,.519,-1,'aqua'],[244,90,.519,1,'aqua']],quests:[['stye',0],['pink',3],['ice',1,2],['eclipse',0,1,2,3]]}
+];
+const hero=(id=g.level)=>heroes[id-1];
+function localPoint(i,x,y){
+ const [a,b,k,d]=hero().layout[i];return [(x-a)*d/k,(y-b)/k]
+}
+function facePoint(i,x,y){
+ const [a,b,k,d]=hero().layout[i];return [a+x*k*d,b+y*k]
+}
+function eyeScale(i){return S*hero().layout[i][2]}
+function eyeAt(x,y){
+ let best=0,score=Infinity;
+ hero().layout.forEach((_,i)=>{
+   const [dx,dy]=localPoint(i,x,y);
+   const distance=(dx/383)**2+((dy+21)/217)**2;
+   if(score>distance){score=distance;best=i}
+ });
+ return best
+}
+function positionScene(){
+ if(!W||!H)return;
+ const level=g?.level||1;
+ S=level===1?min(W/(W/H<.94?935:W/H<1.19?1040:1210),H/854):
+    level===2?min(W/1215,H/1040):min(W/(W/H<1?1250:1410),H/1260);
+ CX=W*(level===1?.493:.5);CY=H*(W/H<.94?.451:level===1?.476:level===2?.462:.454);
+ marginX=W*.51/S;marginY=H*.52/S;modelBottom=(H-CY)/S;
+ for(const c of [ctx,bg]){
+   c.setTransform(S*D,0,0,S*D,CX*D,CY*D);c.lineJoin=c.lineCap='round'
+ }
+ if(level===1)drawSkin(bg);
+ else if(level===2)human(bg);
+ else cosmic(bg,level)
+}
+// Два отдельных слоя для волос и лица. Зрачки, рот, брови и блики реагируют на игру.
+function human(c){
+ const w=marginX,top=-CY/S,b=modelBottom,rand=seeded(89);
+ c.fillStyle=lineG(c,0,top,0,b,'#de726a','#ffac94','#ffe0b9','#ffbd9c','#f7827d');
+ c.fillRect(-w,top-2,2*w,b-top+5);
+ glow(c,0,45,740,617,'#ffebc9db');glow(c,0,268,240,121,'#fff4cb9b');
+ for(const side of [-1,1]){
+   c.save();c.scale(side,1);
+   glow(c,272,-81,285,185,'#d44e5ec2',-.13);
+   glow(c,309,-103,261,91,'#ec7561bb',-.1);
+   glow(c,375,113,308,182,'#ff577eaf',-.1);
+   glow(c,344,140,200,86,'#ff497f66',-.24);
+   glow(c,57,41,47,138,'#f4998599',-.22);
+   for(let i=0;i<39;i++){
+     let x=95+rand()*380,y=131-rand()*41+rand()*76-33*ease((x-270)/178);
+     oval(c,x,y,1+rand()*3,1.2+rand()*1.8,i%3?'#c6635b8e':'#ffdfc1d7',-.54)
+   }
+   for(let j=0;j<10;j++)oval(c,294+j*13,160-1.3*j,2.6,11+6*rand(),'#de405d55',.42);
+   oval(c,364,103,22,6,'#fff1c8a9',-.2);oval(c,394,99,7,4,'#ffe4cbbb');
+   c.restore();
+   locks(c,side,max(w,655),top,b);
+ }
+ // Аккуратная чёлка, по краям пряди с бликами.
+ const hair=lineG(c,0,-480,10,-208,'#532740','#803950','#ac4545','#c46848'),ink='#713147';
+ const lock='M-1900 -1700 H1900 V1000 H740 C600 661 595 36 578 -145 Q589 -4 633 121 Q534 31 487 -195 Q474 -275 354 -304 Q451 -258 467 -165 C413 -243 215 -208 72 -345 Q103 -264 215 -217 Q104 -229 -43 -343 Q-128 -273 -288 -236 Q-176 -268 -157 -323 C-282 -248 -420 -315 -515 -117 Q-484 -223 -440 -257 Q-566 -191 -615 61 Q-596 -80 -585 -122 Q-636 101 -641 980 H-1900Z';
+ draw(c,lock,hair,ink,5);
+ draw(c,'M-379 -279 Q-296 -323 -204 -354 Q-260 -305 -379 -279 M-51 -396 Q74 -298 154 -248 Q32 -304 -51 -396 M117 -354 Q231 -257 419 -245 Q213 -268 117 -354','#ed885878');
+ for(const d of [-1,1]){
+  c.save();c.scale(d,1);
+  draw(c,'M631 -549 C508 -370 515 -109 584 194 Q539 100 522 -107 Q516 142 651 535 Q708 629 907 628 L975 -689Z',lineG(c,628,237,852,143,'#8f3649','#ba594b','#612540'),ink,4);
+  draw(c,'M890 -614 C533 -346 465 -198 683 447 Q610 351 604 263 Q705 562 891 651 L1418 556 L1570 -647Z',lineG(c,724,-178,1054,99,'#89394c','#ac5451','#7d344b','#4a2443'),ink,4);
+  draw(c,'M794 -471 Q465 -144 756 441 Q576 11 794 -471 M922 -435 Q610 -128 830 356 Q672 -103 922 -435 M1044 -320 Q818 -153 923 351 Q860 -49 1044 -320','#ff945c63');
+  draw(c,'M605 -171 L674 -244 L651 -197 L725 -245 L648 -143 L682 -209Z M783 -148 L858 -201 L802 -132 L888 -187 L772 -98Z','#ffc16e99');
+  c.restore()
+ }
+ glow(c,5,97,75,67,'#ed7859cb');glow(c,1,59,42,102,'#fff1c8c9');
+ draw(c,'M-22 102 Q-13 122 5 123 Q20 122 32 105 Q4 111 -22 102','#d9786d9e');
+ oval(c,-9,85,14,5,'#fffce3cd',-.23);
+ // Заколки со звёздами
+ c.save();c.translate(596,-167);c.rotate(-.4);
+ for(const y of [0,36]){
+  draw(c,'M-54 '+y+' H60',null,'#5b2542',24);draw(c,'M-54 '+y+' H60',null,y?'#fff2ba':'#ffad58',16)
+ }
+ badgeStar(c,64,-6,41,'#ffda4e');c.restore()
+}
+function badgeStar(c,x,y,r,color){
+ c.save();c.translate(x,y);c.scale(r/25,r/25);c.rotate(.14);
+ draw(c,'M-6 -10L-3 -20Q0 -27 5 -20L11 -10L23 -7Q29 -4 23 3L15 11L16 21Q16 28 9 24L0 18L-13 23Q-20 25 -18 17L-16 6L-24 -3Q-28 -9 -20 -9Z',color,'#542448',3.7);
+ draw(c,'M-16 -4L-5 -5L0 -16',null,'#fffbd6',3.5);c.restore()
+}
+function cosmic(c,level){
+ const q=level===4,top=-CY/S,b=modelBottom,w=marginX,rand=seeded(q?392:658);
+ const ink=q?'#2d194e':'#11394e',bright=q?'#ff97eb':'#77ffff',light=q?'#ffdda2':'#fff8c6';
+ c.fillStyle=lineG(c,0,top,0,b,...(q?['#101133','#241654','#55338e','#302268','#100e32']:['#051a37','#0c315b','#125573','#134260','#071939']));
+ c.fillRect(-w,top-4,w*2,b-top+10);
+ glow(c,-472,-64,765,652,q?'#d275f17e':'#3aede977');
+ glow(c,589,2,646,665,q?'#586bff9c':'#00d8fc64');
+ for(let i=0;i<9;i++){
+  c.save();c.translate(0,rand()*250-120);c.rotate(-.405);
+  glow(c,-420+rand()*800,0,1340,12+122*rand(),q?'#e589f215':'#4eebcd13');c.restore()
+ }
+ for(let i=0;i<540;i++){
+  const x=(rand()*2-1)*w,y=mix(top,b,rand()),r=rand()**6*3+.5;
+  oval(c,x,y,r,r,['#ffffffff','#c4e8ffa8','#fff1e68f','#e2e1ff5a'][i%4]);
+  if(i%17===0){glow(c,x,y,28,28,'#99f7ffab');gem(c,x,y,4+rand()*9)}
+ }
+ planet(c,-min(w*.82,858),-178,q?96:86,q);
+ planet(c,min(w*.831,948),141,56,!q);
+ // Ореол и концентрические дуги звёздной карты
+ for(const r of [475,491,534]){
+  oval(c,0,4,r*1.29,r*.92,null,0,q?'#ffcaec40':'#aaffe860',r===491?6:2)
+ }
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  for(let i=0;i<17;i++){
+   const a=(i-8)*.109;c.save();c.translate(633*cos(a),451*sin(a));c.rotate(a);
+   draw(c,i%4===0?'M-7 0H19':'M-4 0H5',null,'#ffedd799',3);c.restore()
+  }
+  gem(c,692,-88,18,light);gem(c,721,-77,6,bright);
+  c.restore()
+ }
+ // Скафандр
+ draw(c,'M-692 1504 L-621 572 Q-594 370 -364 312 L-223 269 H223 L364 312 Q594 370 621 572 L692 1504Z',lineG(c,0,286,0,740,'#d5d8ff','#8283cd','#51428c','#32255b'),ink,13);
+ draw(c,'M-402 359 Q-276 552 0 538 Q276 552 402 359 L383 309 H-383Z',lineG(c,0,330,0,508,'#221b43','#464170','#453c83'),ink,8);
+ oval(c,0,321,402,141,lineG(c,0,214,0,451,'#7e83d2','#dfecff','#aad9fb','#857bd2'),0,ink,9);
+ oval(c,0,304,374,128,'#2a2251',0,bright,7);
+ oval(c,0,455,58,30,ink,0,'#f7edff',5);
+ gem(c,0,451,19,'#fff797',0,.86);
+ for(const d of [-1,1]){
+   c.save();c.scale(d,1);
+   if(q){
+    // Пара гибких усиков с маленькими спутниками
+    draw(c,'M295 -267 Q347 -445 503 -394',null,ink,36);
+    draw(c,'M295 -267 Q347 -445 503 -394',null,'#ac71ed',22);
+    draw(c,'M320 -308 Q382 -435 504 -398',null,'#ffdaff',6);
+    glow(c,512,-395,104,104,'#ff8ee79e');
+    oval(c,512,-395,38,38,rad(c,499,-409,55,'#fffde0','#ffcb74','#fb537f'),0,ink,8);
+    oval(c,497,-408,10,7,'white',-.46);
+    oval(c,512,-395,65,12,null,.32,'#ffebad',6);
+    oval(c,482,60,76,151,lineG(c,408,56,546,38,'#5939a1','#ad8aed','#6590ff'),-.2,ink,10);
+    oval(c,521,69,32,99,'#48377f',-.2,'#ffe58a',6);
+    for(let i=0;i<4;i++)oval(c,517+i*5,22+i*26,10,6,'#62f8ff',-.18)
+   }else{
+    draw(c,'M390 -138 C477 -165 582 -116 682 -210 Q642 -42 585 -6 Q640 -44 656 -63 Q619 79 436 174Z',lineG(c,495,-171,568,156,'#ccffcd','#5ff1c8','#0cbaab','#3273bb'),ink,11);
+    draw(c,'M453 -83 Q566 -67 635 -154 Q578 3 457 88Z',lineG(c,573,-138,453,82,'#fdeeae','#ffadc5','#a95bb0'),ink,6);
+    draw(c,'M472 -51 Q592 -69 608 -112 Q576 -47 500 -6 M510 34 Q601 -7 620 -14 Q562 16 510 58','#694c9c99');
+    oval(c,553,46,25,50,null,.67,ink,18);
+    oval(c,553,46,25,50,null,.67,'#ffdc64',10);
+    gem(c,535,89,13);
+    draw(c,'M23 -305 Q133 -458 301 -455 Q238 -422 215 -330 Q306 -446 431 -414 L321 -226Z',lineG(c,0,-460,0,-227,'#ffe89a','#61f7d1','#2989be'),ink,8)
+   }
+   c.restore()
+ }
+ const head=q?'M0 -402 C309 -414 486 -271 498 -50 C514 186 301 376 0 379 C-301 376 -514 186 -498 -50 C-486 -271 -309 -414 0 -402Z':
+ 'M0 -391 C270 -383 463 -256 495 -24 C521 209 272 373 0 374 C-272 373 -521 209 -495 -24 C-463 -256 -270 -383 0 -391Z';
+ draw(c,head,lineG(c,0,-397,0,385,...(q?['#f6b5ff','#ad85f0','#ac8ef9','#cc9aeb','#9a67d6','#6544af']:['#baffdf','#63efc8','#5ee5ca','#82f6ce','#4dd4be','#228da7'])),ink,11);
+ c.save();c.clip(new Path2D(head));
+ glow(c,0,160,547,313,q?'#ffe3efa8':'#ebffbcbf');
+ glow(c,-222,-298,325,183,'#fffff698',-.39);
+ glow(c,346,247,323,300,q?'#8049d68c':'#2985b89e');
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  draw(c,'M-81 -406 Q174 -364 325 -222 Q198 -350 0 -317 Q247 -261 372 -51 Q327 -176 298 -202 Q454 -129 509 79 L552 -356Z',q?'#6a49c934':'#0b96af39');
+  draw(c,'M-15 -403 Q206 -399 356 -266 Q450 -189 477 -62 Q390 -290 175 -316 L205 -304 Q92 -363 -15 -365',q?'#ffe7ff5f':'#f9ffc972');
+  glow(c,328,183,158,76,q?'#ff559ca8':'#ff8993a9',-.2);
+  for(let i=0;i<6;i++)oval(c,259+i*16,194-i*2,3.6,10,q?'#b73a8277':'#c853747a',.43);
+  for(let i=0;i<9;i++){
+    let a=i*.13-.9;
+    oval(c,450*cos(a),267*sin(a)-16,3+rand()*5,4+rand()*8,'#fffbb889',a)
+  }
+  if(!q){
+    for(let i=0;i<5;i++)oval(c,229+i*36,-223+12*i,12-i,8-i*.48,'#028b9a85',.33);
+    draw(c,'M226 -197 Q360 -162 410 -78 Q326 -160 245 -167','#fbffd595');
+    draw(c,'M360 165 C335 215 238 215 235 283 Q232 218 288 208 Q354 193 360 165','#f8ffa4d8');
+    gem(c,237,272,11,light)
+  }
+  c.restore()
+ }
+ c.restore();
+ // Знак на лбу и зеркальные блики
+ if(q){
+   for(let i=-2;i<=2;i++)gem(c,59*i,-300+abs(i)*9, i===0?32:13, i===0?'#fff4a6':'#fef6fa',0,1.2);
+   oval(c,-242,-294,64,11,'#fff5fec0',-.39);oval(c,-319,-256,15,8,'#fff5fead',-.53)
+ }else{
+   oval(c,0,-174,235,135,null,0,'#168485af',9);oval(c,0,-174,246,147,null,0,'#fff5afcd',4);
+   gem(c,0,-317,16,'#fff0b0');gem(c,0,-30,14,'#fff0b0')
+ }
+}
+function planet(c,x,y,r,q){
+ c.save();c.translate(x,y);c.rotate(-.34);c.scale(r/100,r/100);
+ glow(c,0,0,156,156,'#d3c0ff5e');
+ oval(c,0,0,92,92,lineG(c,0,-84,0,88,...(q?['#ffe38d','#ff937d','#db608d','#793e9d']:['#d5fff8','#5be4e9','#5473dd','#493eab'])),0,'#49306a',6);
+ c.save();const p=new Path2D();p.arc(0,0,92,0,TAU);c.clip(p);
+ for(const y of [-46,-29,10,43]){
+  draw(c,'M-120 '+y+' q90 24 233 -5',null,'#fff5ef67',y===-29?5:13)
+ }
+ c.restore();draw(c,'M-86 -13 C-282 0 -3 70 126 21 Q188 -3 86 -13 Q236 -17 121 38 Q-48 101 -163 21 Q-199 -9 -86 -13',q?'#ffe5a2':'#f1e9ff','#463768',3);
+ c.restore()
+}
+function expression(c,level,t,happy=0,trouble=false,talking=false){
+ if(level===1)return;
+ const q=level>2;
+ if(level===2){
+  for(const d of [-1,1]){
+   c.save();c.scale(d,1);c.translate(268,-16);c.rotate((trouble?-.16:0)+happy*.065);
+   draw(c,'M-188 -158 C-126 -203 63 -228 131 -200 Q193 -169 222 -128 Q146 -188 78 -183 Q-19 -200 -161 -139 Q-191 -125 -188 -158',lineG(c,0,-205,0,-145,'#833346','#ae574e'));
+   draw(c,'M-171 -159 Q-8 -225 124 -197 Q4 -214 -171 -159','#e9836377');c.restore()
+  }
+ }
+ c.save();c.translate(0,q?241:198);
+ if(q)for(const side of [-1,1])oval(c,side*13,-54,4,6,'#4223507f',side*.37);
+ const lip=q?'#3f204e':'#91354d';
+ const curve=trouble?-28:33+16*happy;
+ const open=trouble?5:8+happy*34+(talking?19+15*sin(t*19):0);
+ if(trouble)c.translate(0,23);
+ const p=new Path2D();p.moveTo(-89,0);p.quadraticCurveTo(0,curve*1.3,89,0);
+ p.quadraticCurveTo(0,curve*1.3+open*2,-89,0);
+ draw(c,p,lip,lip,7);
+ c.save();c.clip(p);
+ oval(c,5,curve*.65+open,61,max(3,open*.52),'#ff8596');
+ if(q&&open>22)draw(c,'M-71 0L-50 35L-39 6 M71 1L51 35L39 5','#ffffee');c.restore();
+ for(const side of [-1,1])oval(c,side*88,-1,5,6,lip,.2);
+ if(!q&&!trouble)oval(c,3,curve*.65+open+15,23,4,'#fff3cfba');
+ c.restore()
 }
 
 
@@ -1232,31 +1609,34 @@ function starPos(){
  const e=g.event;
  if(!e||e.type!=='star')return null;
  const x=e.side*(223+(reduced.matches?0:39*sin((g.elapsed-e.start)*1.25)));
- const center=mix(atX(g.lids.up,x),atX(g.lids.down,x),.543);
+ const l=g.eyes[e.eye].lids,center=mix(atX(l.up,x),atX(l.down,x),.543);
  return [x,center]
 }
-function hitStar(x,y){
+function hitStar(x,y,i){
+ if(g.event?.eye!==i)return false;
  const pos=starPos();if(!pos||g.tool!==0)return false;
  const [a,b]=pos;
- if(hypot(x-a,y-b)>clamp(33/S,56,85))return false;
- g.event=null;g.starHits++;streak(10);
+ if(hypot(x-a,y-b)>clamp(32/eyeScale(i),56,150))return false;
+ g.event=null;g.starHits++;streak(10);grantCharm();finishBonus();
  pop(a,b,'spark',12);g.smile=1;chord([784,988,1175]);
  if(!line('perfect'))say('В яблочко! +'+(10*g.chain),1.25);
  return true
 }
 function safeBlink(mask=false){
- if(g.demo||g.over||g.paused||(!mask&&(g.sleep>0||g.lashTimer>0)))return;
+ if(g.demo||g.over||g.won||g.paused||(!mask&&(g.sleep>0||g.lashTimer>0)))return;
  run();
  if(!mask){
   startAudio();tone(550,320,.105,.026);
-  g.lashTimer=.67;g.blink=2;g.nextBlink=g.t+4;g.react=0
+  g.lashTimer=.67;g.react=0;
+  for(const e of g.eyes){e.blink=2;e.nextBlink=g.t+4;e.react=0}
+  beatAttempt()
  }
  if(g.event?.type==='wind'){
-  g.event=null;g.blocks++;streak(15);g.smile=1;
+  g.event=null;g.blocks++;streak(15);finishBonus();g.smile=1;
   pop(-264,5,'spark',8);pop(266,-33,'spark',8);chord([587,784,988]);
   if(!line('saved'))say('Ветер пролетел мимо!',1.25)
  }else if(!mask&&g.wet<100&&g.blinkBonus<=0){
-  const gain=hydrate(2);g.blinkBonus=12;
+  const gain=max(...g.eyes.map(e=>hydrate(2,e.id)));g.blinkBonus=12;
   if(gain>=.5)label(0,40,'+'+round(gain)+'%')
  }
  updateUI()
@@ -1264,13 +1644,13 @@ function safeBlink(mask=false){
 function nextEvent(){
  if(g.event&&g.elapsed>=g.event.end){
    const wind=g.event.type==='wind';
-   g.chain=0;g.event=null;
+   g.chain=0;g.event=null;finishBonus();
    if(wind)spawnDust();
    else if(g.starHits||g.elapsed>20)line('ouch')
  }
  if(!g.event&&g.elapsed>=g.nextEvent&&g.wet>12){
    const wind=g.eventCount++%2===1;
-   g.event={type:wind?'wind':'star',start:g.elapsed,end:g.elapsed+(wind?5:7.5),side:Math.random()>.5?1:-1};
+   g.event={type:wind?'wind':'star',eye:lowest(),start:g.elapsed,end:g.elapsed+(wind?5:7.5),side:Math.random()>.5?1:-1};
    g.nextEvent=g.elapsed+max(14,22-g.elapsed/50);
    if(wind){
     say('Ветер! Успей моргнуть',1.4);
@@ -1283,7 +1663,7 @@ function drawEvent(c,t){
  const progress=clamp((e.end-g.elapsed)/(e.end-e.start));
  c.save();
  if(e.type==='star'){
-   const [x,y]=starPos(),k=clamp(.92/S,1,1.52)*(1+.059*sin(5*t));
+   const [x,y]=starPos(),k=clamp(.92/eyeScale(e.eye),1,2.65)*(1+.059*sin(5*t));
    c.translate(x,y);c.scale(k,k);
    glow(c,0,0,69,69,'#ffda47da');
    const ring=new Path2D();ring.arc(0,0,36,-PI/2,-PI/2+TAU*progress);
@@ -1310,6 +1690,393 @@ function drawEvent(c,t){
 }
 
 
+// Сюжетные задания работают независимо от расхода влаги.
+// Переходы: знакомство → задание → событие → задание → финиш.
+const questNames={pink:'Конъюнктивит',stye:'Ячмень',ice:'Кристальная хворь',eclipse:'Затмение'};
+const taskHelp={pink:'Капни на розовых вредин',ice:'Выбери Забылочку и коснись кристалла'};
+let badges=Number(read('stages',0))&15;
+const isHeavy=q=>q?.kind==='ice'||q?.kind==='eclipse';
+const lowest=()=>g.eyes.reduce((a,b)=>b.wet<a.wet?b:a).id;
+const taskEye=q=>!q?lowest():q.eyes[q.kind==='ice'||q.kind==='eclipse'?q.step:0]??lowest();
+const activeOn=i=>g.quest&&(g.quest.kind==='ice'?g.quest.eyes.slice(g.quest.step):g.quest.eyes).includes(i);
+const phaseBlink=q=>(g.elapsed-q.start)%2.45;
+const greenBeat=q=>phaseBlink(q)>=.83&&phaseBlink(q)<=2.18&&q.last!==Math.floor((g.elapsed-q.start)/2.45);
+const waiting=q=>q.kind==='eclipse'&&g.elapsed<q.start+q.eyes.length*.9+.35;
+const lamp=q=>waiting(q)?Math.floor((g.elapsed-q.start)/.9):-1;
+const spotCount=q=>q.spots.filter(s=>!s.hit).length;
+function taskText(){
+ const q=g.quest;
+ if(g.won)return 'Все задания выполнены!';
+ if(!g.started&&g.tool===1)return 'Проведи щёточкой по ресницам';
+ if(!g.started&&g.tool===4)return 'Сначала выбери капли и коснись глаза';
+ if(!g.started)return g.level>1?'Капни на любой глаз, чтобы начать':null;
+ if(!q)return null;
+ if(q.frost)return g.tool===4?'Сними лёд. Коснись кристалла':'Осложнение! Выбери Забылочку';
+ if(q.kind==='pink')return g.tool!==0?'Выбери капли и попади в розовых вредин':taskHelp.pink+' · '+(3-spotCount(q))+'/3';
+ if(q.kind==='stye')return (greenBeat(q)?'Зелёный! Нажми «Моргнуть»':'Дождись зелёного сигнала')+' · '+q.step+'/2';
+ if(waiting(q))return 'Запомни порядок вспышек · '+min(q.eyes.length,lamp(q)+1)+'/'+q.eyes.length;
+ if(!g.charms)return 'Капни на звезду, чтобы получить Забылочку';
+ if(g.tool!==4)return q.kind==='ice'?taskHelp.ice:'Выбери Забылочку и повтори порядок';
+ if(q.kind==='ice')return 'Коснись сияющего кристалла · '+q.step+'/'+q.eyes.length;
+ return 'Повтори порядок вспышек · '+q.step+'/'+q.eyes.length
+}
+function stageUI(){
+ const w=$('world'),q=g.quest;
+ if(w.getAttribute('data-level')!==String(g.level))w.setAttribute('data-level',g.level);
+ w.classList.toggle('free',g.free);
+ put('routeName',g.free?'Свободная игра':g.level+'/4 · '+hero().name);
+ const seconds=q&&!isHeavy(q)&&!q.frost?Math.ceil(q.freezeAt-g.elapsed):0;
+ const name=q?.frost?'Ледяная корка':seconds>0&&seconds<=10?'До льда · '+seconds+' с':q?questNames[q.kind]:'';
+ put('questName',g.won?'Уровень пройден!':q?name:g.event?g.event.type==='wind'?'Порыв ветра':'Бонусная звезда':hero().sub);
+ const counter=g.free?'':g.won?'✓':g.solved+'/'+hero().quests.length;
+ put('progress',counter);
+ const hidden=g.free||g.demo;
+ if($('questBar').hidden!==hidden)$('questBar').hidden=hidden;
+ if($('charm').hidden!==g.free)$('charm').hidden=g.free;
+ put('stock',g.charms);
+ const active=String(g.tool===4&&!g.sleep);
+ if($('charm').getAttribute('aria-pressed')!==active)$('charm').setAttribute('aria-pressed',active);
+ if($('charm').disabled!==!!g.sleep)$('charm').disabled=!!g.sleep;
+ $('charm').classList.toggle('needed',!!(isHeavy(q)&&g.charms&&g.tool!==4&&!waiting(q)));
+ $('drops').classList.toggle('needed',g.event?.type==='star'||(q?.kind==='pink'&&g.tool!==0));
+ $('blink').classList.toggle('needed',g.event?.type==='wind'||!!(q?.kind==='stye'&&greenBeat(q)));
+ $('questBar').classList.toggle('go',q?.kind==='stye'&&greenBeat(q));
+ $('questBar').classList.toggle('sick',!!q);
+ const memory=q?.kind==='eclipse'&&!waiting(q);
+ if($('repeat').hidden===!!memory)$('repeat').hidden=!memory;
+ const txt=g.level>1?'Самый сухой глаз № '+(lowest()+1):'Время до высыхания';
+ if($('meter').getAttribute('title')!==txt)$('meter').setAttribute('title',txt);
+}
+function mapUI(){
+ for(let i=1;i<=4;i++){
+   const b=$('face'+i);
+   b.setAttribute('aria-pressed',String(!g.free&&g.level===i));
+   b.classList.toggle('solved',!!(badges&(1<<(i-1))));
+   b.classList.toggle('next',!!(g.won&&i===g.level+1));
+   b.disabled=!g.free&&g.level===i&&!g.over&&!g.won
+ }
+ $('free').hidden=g.free&&!g.over;
+ put('free',g.won&&g.level===4?'Свободная игра с Квазаром':'Свободная игра');
+ put('mapTitle',g.won&&g.level<4?'Дальше — '+hero(g.level+1).name:'Выбери героя');
+ $('map').hidden=false
+}
+function grantCharm(){
+ if(g.free||g.charms>=5)return;
+ g.charms++;label(0,-123,'+1 ✦','#ffde85')
+}
+function beginQuest(){
+ const [kind,...targets]=hero().quests[g.solved];
+ let eyes=targets.slice();
+ if(kind==='eclipse'){
+   for(let i=eyes.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));[eyes[i],eyes[j]]=[eyes[j],eyes[i]]
+   }
+ }
+ g.quest={kind,eyes,step:0,start:g.elapsed,freezeAt:g.elapsed+30,assist:false,spots:[-1,1,0].map((dir,j)=>({dir,j,hit:false,pending:false}))};
+ g.event=null;g.nextEvent=Infinity;g.nextQuest=Infinity;
+ if(kind==='pink'&&g.tool!==0){resetPress();g.tool=0;g.keyboardComb=null;syncTools()}
+ if(kind==='eclipse'&&!g.charms)g.charms=1;
+ if(kind==='ice'&&g.charms<eyes.length)g.charms=eyes.length;
+ const i=eyes[0];
+ if(!line(kind==='pink'?'ouch':'oh'))say(questNames[kind]+'!',1.45);
+ pop(0,-23,'spark',7,i);tone(548,274,.4,.022)
+}
+function winStage(){
+ g.won=true;g.endAt=g.t+1.52;g.event=null;g.dust=[];g.keyboardComb=null;g.falling=[];
+ g.extra+=100*g.level+g.charms*10;badges|=1<<(g.level-1)|(Number(read('stages',0))&15);save('stages',badges);
+ resetPress();quiet();g.speaking=0;vanish();
+ g.eyes.forEach(e=>{e.smile=1.85;e.shine=1.3;pop(0,0,'spark',15,e.id)});
+ g.smile=1.6;line('happy',true);chord([523,659,784,1047,1319]);
+ saveBest()
+}
+function completeQuest(){
+ const q=g.quest;
+ if(!q)return;
+ g.solved++;g.extra+=isHeavy(q)?60:35;
+ q.eyes.forEach(i=>{
+   g.eyes[i].shine=1;g.eyes[i].smile=1;g.eyes[i].react=.12;
+   pop(0,25,'spark',12,i)
+ });
+ g.quest=null;g.smile=1;g.tool=0;g.keyboardComb=null;resetPress();syncTools();
+ if(g.solved===hero().quests.length){winStage();return}
+ if(!isHeavy(q))grantCharm();
+ say('Готово! '+(isHeavy(q)?'+60':'+35'),1.35);
+ chord([523,784,1047]);g.bonusAtTime=g.elapsed+1.6;
+ g.eventCount=(g.solved+g.level)%2
+}
+// Пропущенное задание ненадолго прячется подо льдом. Уже засчитанные действия не теряются.
+function freezeQuest(q){
+ const eye=q.eyes[0];
+ g.quest={kind:'ice',frost:q,eyes:[eye],step:0,start:g.elapsed};
+ g.charms=max(1,g.charms);g.keyboardComb=null;resetPress();
+ pop(0,7,'spark',12,eye);chord([659,493,392]);say('Ой! Глаз заледенел!',1.6)
+}
+function thawQuest(q){
+ const old=q.frost;
+ g.quest=old;old.start=g.elapsed;old.last=-1;old.green=false;old.freezeAt=Infinity;
+ g.tool=0;g.smile=.87;g.thawed++;resetPress();syncTools();
+ say('Лёд растаял! Продолжай',1.4);chord([493,659,784])
+}
+function campaignStep(){
+ if(g.free){nextEvent();return}
+ if(g.event){
+   nextEvent();
+   if(!g.event&&g.nextQuest===Infinity)g.nextQuest=g.elapsed+.75;
+   return
+ }
+ if(g.quest){
+   const q=g.quest;
+   if(!isHeavy(q)&&g.elapsed>=q.freezeAt&&!g.falling.some(p=>p.spot)){
+     freezeQuest(q);return
+   }
+   if(!isHeavy(q)&&!q.warned&&q.freezeAt-g.elapsed<=10){
+     q.warned=true;say('Ещё 10 секунд — и я заледенею!',1.95);tone(700,420,.37,.025)
+   }
+   if(q.kind==='eclipse'&&waiting(q)){
+     const index=lamp(q);
+     if(index!==q.beat&&index<q.eyes.length){
+       q.beat=index;tone([523,659,784,988][q.eyes[index]],659+index*123,.48,.064);
+       pop(0,0,'spark',4,q.eyes[index])
+     }
+   }
+   if(q.kind==='stye'){
+     const green=greenBeat(q);
+     if(green&&!q.green)tone(760,1280,.22,.04);
+     q.green=green
+   }
+   return
+ }
+ if(g.elapsed>=g.bonusAtTime){
+   g.bonusAtTime=Infinity;
+   if(g.wet<=12){g.nextQuest=g.elapsed+.6;return}
+   g.nextEvent=g.elapsed;nextEvent();g.nextEvent=Infinity;
+   return
+ }
+ if(g.elapsed>=g.nextQuest)beginQuest()
+}
+function finishBonus(){
+ if(!g.free)g.nextQuest=g.elapsed+.9
+}
+function pestPos(spot,i){
+ const e=g.eyes[i],a=reduced.matches?0:(g.elapsed-g.quest.start)*1.16;
+ const x=spot.dir*221+sin(a+spot.j*2)*29;
+ const y=mix(atX(e.lids.up,x),atX(e.lids.down,x),spot.dir===0?.62:.43)+sin(a*1.9+spot.j)*10;
+ return [x,y]
+}
+function targetPest(i,x,y){
+ const q=g.quest;
+ if(q?.kind!=='pink'||i!==q.eyes[0])return null;
+ const candidates=q.spots.filter(s=>!s.hit&&!s.pending).map(s=>{
+  const [a,b]=pestPos(s,i);return [hypot(x-a,y-b),s]
+ }).sort((a,b)=>a[0]-b[0]);
+ if(!candidates.length||candidates[0][0]>clamp(29/eyeScale(i),58,144))return null;
+ const spot=candidates[0][1];spot.pending=true;return spot
+}
+function clearPest(d){
+ const q=g.quest;
+ if(!d.spot||q?.kind!=='pink'||!q.spots.includes(d.spot))return;
+ d.spot.hit=true;d.spot.pending=false;
+ const [x,y]=pestPos(d.spot,d.eye);
+ pop(x,y,'spark',11,d.eye);tone(680,1250,.23,.045);
+ if(!spotCount(q))completeQuest()
+}
+function beatAttempt(){
+ const q=g.quest;
+ if(q?.kind!=='stye')return;
+ if(!greenBeat(q)){say('Дождись следующей вспышки',.83);return}
+ const cycle=Math.floor((g.elapsed-q.start)/2.45);
+ if(q.last===cycle)return;
+ q.last=cycle;q.step++;pop(127,-124,'spark',9,q.eyes[0]);chord([660,880]);
+ if(q.step===2)completeQuest();else say('Есть! Ещё раз на зелёный',1.33)
+}
+function repeatPattern(help=false){
+ const q=g.quest;if(q?.kind!=='eclipse'||g.sleep||g.paused||g.won)return;
+ startAudio();q.assist=help||q.assist;q.start=g.elapsed;q.step=0;q.beat=-1;
+ say(help?'Повтори за огоньками':'Смотри на огоньки',1.35)
+}
+function useCharm(i,x=0,y=0){
+ if(g.demo||g.won||g.free||g.paused||g.over||g.sleep)return;
+ const q=g.quest;
+ if(!isHeavy(q)){say('Забылочка нужна при кристаллах и затмении',1.55);return}
+ if(waiting(q)){say('Сначала запомни вспышки',.85);return}
+ if(!g.charms||abs(x)>435||y< -305||y>230){say('Коснись отмеченного глаза',.89);return}
+ if(i!==taskEye(q)){
+   if(q.kind==='ice'){say('Сначала сияющий кристалл',1.1);return}
+   tone(320,190,.21);repeatPattern(true);return
+ }
+ q.step++;
+ if(q.kind==='ice'||q.step===q.eyes.length)g.charms--;
+ const e=g.eyes[i];e.shine=1.25;e.smile=1;g.smile=1;
+ pop(0,12,'spark',20,i);label(0,-100,'✦','#fff39a',i);
+ chord([659+q.step*51,988+q.step*51,1319]);
+ if(q.frost)thawQuest(q);else if(q.step===q.eyes.length)completeQuest()
+}
+function showQuest(c,e,t){
+ const q=g.quest,i=e.id;
+ if(!q||!activeOn(i)||g.sleep)return;
+ const boost=clamp(.64/eyeScale(i),1,1.64);
+ c.save();
+ if(!isHeavy(q)&&q.freezeAt-g.elapsed<10){
+   const amount=clamp((10-q.freezeAt+g.elapsed)/10);
+   c.save();c.clip(openingPath(e.lids.up,e.lids.down));c.globalAlpha=amount;
+   for(const side of [-1,1]){
+     c.save();c.scale(side,1);
+     draw(c,'M384 -108L338 -17L260 -32L318 32L200 94L334 82L349 186L443 109Z',lineG(c,383,44,234,35,'#4a78ea','#7be5ff','#d2fffe'),'#e5feff',5);
+     draw(c,'M370 -68L330 29L280 -17 M330 29L253 87L389 49',null,'#78bef9',6);
+     c.restore()
+   }
+   c.restore()
+ }
+ if(q.kind==='pink'){
+   for(const spot of q.spots){
+     if(spot.hit)continue;
+     let [x,y]=pestPos(spot,i);c.save();c.translate(x,y);
+     c.rotate(.14*sin(3*t+spot.j));c.scale(boost,boost);
+     glow(c,0,0,71,71,'#ff3171d9');
+     for(let j=0;j<9;j++){
+       c.rotate(TAU/9);
+       draw(c,'M0 -25V-39',null,'#77234b',8);oval(c,0,-39,5,5,'#ff74a3',0,'#77234b',3)
+     }
+     oval(c,0,0,32,32,rad(c,-7,-13,46,'#ffb9b7','#ff568c','#e62062'),0,'#651e49',4);
+     oval(c,-13,-19,10,4,'#fff3e4',-.42);
+     for(const d of [-1,1]){
+       oval(c,d*11,0,6,7,'#fff9df');oval(c,d*10,1,3,5,'#411934');
+       draw(c,'M'+d*3+' -5 l'+d*15+' -6',null,'#5a1741',4)
+     }
+     draw(c,'M-7 15 Q0 9 7 15',null,'#5a1741',4);
+     c.restore()
+   }
+ }else if(q.kind==='stye'){
+   const x=152,y=atX(e.lids.up,x)-15;
+   const ok=greenBeat(q),color=ok?'#70ff97':'#ffb846';
+   c.translate(x,y);c.scale(boost,boost);
+   glow(c,0,2,110,76,'#ff2960d9');
+   oval(c,0,0,51,34,rad(c,0,-9,47,'#ffd89d','#ff816d','#da2d50'),-.01,'#951639',4);
+   oval(c,-7,-10,18,10,'#fff1b6',-.2);oval(c,-17,-15,5,3,'#fff');
+   const r=ok?64:82-18*phaseBlink(q)/2.45;
+   oval(c,0,0,r,r,null,0,'#4f243f',15);oval(c,0,0,r,r,null,0,color,9);
+   if(ok)draw(c,'M-19 1 L-4 16 L24 -15',null,'#fffdea',10)
+ }else{
+   const ice=q.kind==='ice',pos=q.eyes.indexOf(i);
+   const glowNow=ice?i===taskEye(q):lamp(q)===pos||(!waiting(q)&&q.assist&&i===taskEye(q));
+   const restored=!ice&&pos<q.step;
+   const color=restored?'#7effad':glowNow?'#fff77d':ice?'#95f7ff':'#cf9dff';
+   c.save();c.clip(openingPath(e.lids.up,e.lids.down));
+   draw(c,openingPath(e.lids.up,e.lids.down),restored?'#45f8b136':ice?'#73c6ffa3':'#170947e3');
+   if(ice){
+     for(let j=0;j<11;j++){
+       c.save();c.rotate(TAU*j/11+.23);
+       draw(c,'M61 5 L170 -19 L304 51 L200 35Z',j%2?'#bcffff94':'#4288ff91','#e8feffc2',2.6);c.restore()
+     }
+   }
+   c.restore();
+   c.translate(0,mix(e.lids.up[3],e.lids.down[3],.47));
+   const k=(glowNow?1.13+.045*sin(t*6):.92)*min(boost,1.32);c.scale(k,k);
+   glow(c,0,0,232,153,color+(glowNow?'ed':'71'));
+   if(ice){
+     draw(c,'M0 -100 L61 -34 L39 43 L0 87 L-55 29 L-57 -37 Z',lineG(c,-49,-64,67,65,'#faffff','#44cfff','#5862ff','#ee9bff'),'#442a64',9);
+     draw(c,'M0 -96L-19 -27L0 80L19 -27Z M-57 -37L-19 -27L0 -96Z','#e6ffffb3','#ffffffba',3);
+     draw(c,'M-19 -27 L60 -34 L0 -96 M-19 -27 L-51 28 M19 -27 L38 35',null,'#ddffff',4);
+     if(glowNow){oval(c,0,0,100,107,null,0,'#fff897',8);gem(c,54,-87,23)}
+   }else{
+     oval(c,0,0,97,95,rad(c,0,10,95,'#482683','#2d185e','#130e37'),0,color,9);
+     oval(c,0,0,135,44,null,-.38,color,6);
+     if(restored)draw(c,'M-32 0 L-9 26 L40 -25',null,color,15);
+     else if(glowNow){
+       c.save();if(hero().layout[i][3]===-1)c.scale(-1,1);c.fillStyle='#fffadc';c.textAlign='center';c.textBaseline='middle';c.font='700 103px Nunito, sans-serif';c.fillText(String(pos+1),0,2);c.restore();
+       gem(c,84,-65,22)
+     }else gem(c,0,0,42,color)
+   }
+ }
+ c.restore()
+}
+
+
+function newGame(level=1,free=false,carry=0,demo=false){
+ const eyes=hero(level).layout.map((_,id)=>({
+   id,wet:100,open:1,lids:lids(1),gx:0,gy:-6,blink:10,nextBlink:3.6+(level===2?0:id*.7),
+   react:0,double:false,shine:0,smile:0,combed:0
+ }));
+ g={t:0,level,free,carry,eyes,selected:0,elapsed:0,started:false,over:false,paused:false,won:false,
+   charms:free?0:1,solved:0,thawed:0,quest:null,nextQuest:free?Infinity:2.5,bonusAtTime:Infinity,endAt:Infinity,
+   get wet(){return eyes[lowest()].wet},set wet(v){for(const e of eyes)e.wet=v},
+   get open(){return eyes[0].open},get lids(){return eyes[0].lids},
+   tool:0,extra:0,hits:0,swept:0,bonusAt:0,gazeX:0,gazeY:-9,lookAt:1.75,shine:0,smile:0,react:0,
+   nextDust:free?16:19,dust:[],nextEvent:free?5:Infinity,eventCount:0,event:null,chain:0,longest:0,blocks:0,starHits:0,
+   lashTimer:0,blinkBonus:0,demo,scold:0,nextTalk:0,speaking:0,warned:new Set(),mood:null,particles:[],falling:[],notice:0,
+   sleep:0,cool:0,held:false,untilDrop:0,comb:[],coverage:new Set(),lastBrush:null,keyboardComb:null,
+   lastBest:high,fullAt:-100,release:false,lastTick:0};
+ pointer.last=-200;pointer.over=false;resetPress();vanish();
+ positionScene();syncTools();updateUI();audioUI();syncVoiceSwitch()
+}
+function launch(level=1,free=false,carry=0){
+ if(!Number.isInteger(level)||level<1||level>4)return;
+ if(!g.demo)saveBest();
+ quiet();modal.close();newGame(level,free,carry);prior=performance.now();
+ if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+ if(!free)save('level',level);
+ render()
+}
+function advanceLevel(){
+ if(!g.won)return;
+ const finale=g.level===4;
+ launch(finale?1:g.level+1,false,finale?0:total())
+}
+function openDialog(kind){
+ if(g.demo){finishDemo(true);return}
+ const won=g.won,over=g.over,help=kind==='help',pick=kind==='map',end=won||over;
+ if(!end){quiet();g.speaking=0;vanish()}
+ saveBest();syncVoiceSwitch();
+ g.paused=true;resetPress();
+ put('title',won?(g.level===4?(badges===15?'Все герои спасены!':'Квазар спасён!'):'Уровень пройден!'):over?(total()>g.lastBest?'Новый рекорд!':'Глазик уснул'):help?'Как играть':pick?'Герои':'Пауза');
+ put('total',total());put('record','Рекорд '+high);
+ $('how').hidden=end||!help;$('extras').hidden=end||pick;
+ $('map').hidden=help||!pick&&!end;
+ if(!$('map').hidden){mapUI();portraits()}
+ $('winText').hidden=!won;
+ put('winText',won?['«Ну вот, совсем другое дело!»','«Оба глаза на месте. Можно подмигнуть!»','«Я предвидел твою победу!»','«Четыре глаза видят больше. Спасибо, землянин!»'][g.level-1]:'');
+ $('gameSummary').hidden=!(end||(!help&&!pick&&g.started));
+ const stats=(g.free?'':'Задания — '+g.solved+'/'+hero().quests.length+' · ')+'Капли — '+g.hits+' · Пыльца — '+g.swept+' · Звёзды — '+g.starHits+' · Защита от ветра — '+g.blocks;
+ const special=(g.thawed?' · Лёд — '+g.thawed:'')+(won&&g.charms?' · За заряды +'+(g.charms*10):'');
+ put('gameSummary',(over?'«'+clips.sleep[2]+'»\n':'')+stats+(g.longest>1?' · Лучшая серия ×'+g.longest:'')+special);
+ $('again').hidden=!end&&(!g.started||help||pick);$('resume').hidden=end;
+ put('resume',help?'Понятно':g.started?'Продолжить':'К игре');
+ put('again',over?'Ещё раз':won?'Повторить':'Начать заново');
+ $('nextLevel').hidden=!won;
+ put('nextLevel',g.level===4?'С начала':'Дальше →');
+ $('mapLink').hidden=help||pick||end;
+ modal.classList.toggle('over',end);
+ if(!modal.open)modal.showModal();
+ (won?$('nextLevel'):over?$('again'):$('resume')).focus({preventScroll:true});modal.scrollTop=0;
+}
+function returnToGame(restart=false){
+ if((g.over||g.won)&&!restart)return;
+ if(restart){launch(g.level,g.free,g.carry);return}
+ quiet();modal.close();g.paused=false;prior=performance.now();
+ pointer.over=false;pointer.last=-200;
+ if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+ updateCursor();render()
+}
+function portraits(){
+ if(!W||$('face1').hasAttribute('data-drawn'))return;
+ for(let i=1;i<=4;i++){
+   const c=$('portrait'+i).getContext('2d');
+   c.save();c.translate(110,79);
+   const k=i===1?.213:i===2?.164:.146;
+   c.scale(k,k);c.lineCap=c.lineJoin='round';
+   if(i>=3) cosmic(c,i);
+   else if(i===2)human(c);
+   else drawSkin(c);
+   hero(i).layout.forEach(([x,y,z,d,hue],idx)=>{
+     c.save();c.translate(x,y);c.scale(z*d,z);
+     paintEye(c,{open:1,lids:lids(1),wet:1,gx:0,gy:0,t:0,pupil:80,flash:0,brushed:()=>0,slot:idx,scale:z*k,hue});c.restore()
+   });
+   expression(c,i,0,.73);c.restore()
+ }
+ $('face1').setAttribute('data-drawn','true')
+}
+
+
 // Демо запускается только пользователем. Настоящая партия полностью заморожена.
 let preserved=null;
 const reel=[[0,100,null],[2,68,'mild'],[4.65,38,'sand'],[7.85,18,'stuck'],[10.25,10,'raisin'],[13.4,5,'crunch'],[16,0,'sleep'],[18,0,null]];
@@ -1318,7 +2085,7 @@ function showDemo(){
  startAudio();quiet();resetPress();
  preserved=g;
  const oldScore=total();
- modal.close();newGame();g.demo=true;g.sceneIndex=0;
+ modal.close();newGame(1,true,0,true);g.sceneIndex=0;
  $('world').classList.add('demonstration');$('exitDemo').hidden=false;
  $('pause').disabled=true;$('help').disabled=true;
  put('score',oldScore);updateUI();prior=performance.now()
@@ -1328,11 +2095,11 @@ function finishDemo(pause=false){
  quiet();g=preserved;preserved=null;g.paused=false;g.speaking=0;
  $('world').classList.remove('demonstration');$('exitDemo').hidden=true;
  $('pause').disabled=false;$('help').disabled=false;vanish();
- resetPress();syncTools();updateUI();render();prior=performance.now();
+ positionScene();resetPress();syncTools();updateUI();render();prior=performance.now();
  if(pause&&g.started)openDialog('pause')
 }
 function previewStep(){
- if(g.t>=18){finishDemo();return}
+ if(g.t>=18-1e-8){finishDemo();return}
  const i=g.sceneIndex;
  if(g.t>=reel[i+1][0]){
    g.sceneIndex++;const key=reel[g.sceneIndex][2];
@@ -1343,7 +2110,7 @@ function previewStep(){
 }
 
 
-// Игра работает без сервера. Сохраняются только рекорд и настройки звука.
+// Игра работает без сервера. Сохраняются рекорд, пройденные уровни и настройки.
 function read(key,fallback){try{return localStorage.getItem('dry-eye.v1.'+key)??fallback}catch{return fallback}}
 function save(key,value){try{localStorage.setItem('dry-eye.v1.'+key,String(value))}catch{}}
 let audio,enabled=read('sound','on')==='on';
@@ -1368,18 +2135,8 @@ let g,prior=0,high=Number(read('best',0))||0,activePointer=null,holdingKey=false
 const pointer={x:0,y:0,last:-200,touch:false,over:false};
 const modal=$('dialog'),cursor=$('cursor');
 let touchMode=matchMedia('(pointer:coarse)').matches;
-function newGame(){
- g={t:0,elapsed:0,started:false,over:false,paused:false,tool:0,wet:100,extra:0,hits:0,swept:0,bonusAt:0,
-   gx:0,gy:-8,gazeX:0,gazeY:-9,lookAt:1.75,nextBlink:3.6,blink:10,double:false,open:1,lids:lids(1),
-   shine:0,smile:0,react:0,nextDust:16,dust:[],nextEvent:5,eventCount:0,event:null,chain:0,longest:0,blocks:0,starHits:0,lashTimer:0,blinkBonus:0,
-   demo:false,scold:0,nextTalk:0,speaking:0,warned:new Set(),mood:null,particles:[],falling:[],notice:0,
-   sleep:0,cool:0,held:false,untilDrop:0,comb:[],coverage:new Set(),lastBrush:null,keyboardComb:null,
-   lastBest:high,fullAt:-100,release:false,lastTick:0};
- pointer.last=-200;resetPress();vanish();
- syncTools();updateUI();audioUI();syncVoiceSwitch()
-}
 function run(){g.started=true}
-function total(){return Math.floor(g.elapsed+1e-7)+g.extra}
+function total(){return g.carry+Math.floor(g.elapsed+1e-7)+g.extra}
 function saveBest(){if(g.demo)return;high=max(high,Number(read('best',0))||0);if(total()>high){high=total();save('best',high)}}
 function say(txt,duration=1.5,speech=false){
  if(g.speaking>0&&!speech)return;
@@ -1390,8 +2147,8 @@ function syncTools(){
  ['drops','brush','mask'].forEach((id,i)=>{
    const b=$(id);b.setAttribute('aria-pressed',String(g.sleep>0?i===2:g.tool===i));b.disabled=g.sleep>0||(i===2&&g.cool>0)
  });
- $('cursorIcon').setAttribute('href',g.tool===1?'#brushIcon':'#dropper');
- cursor.classList.toggle('brushing',g.tool===1);
+ $('cursorIcon').setAttribute('href',g.tool===4?'#charmIcon':g.tool===1?'#brushIcon':'#dropper');
+ cursor.classList.toggle('magic',g.tool===4);cursor.classList.toggle('brushing',g.tool===1);
  updateCursor()
 }
 function put(id,value){const e=$(id);if(e.textContent!==String(value))e.textContent=String(value)}
@@ -1405,8 +2162,7 @@ function updateUI(){
  const wind=g.event?.type==='wind',star=g.event?.type==='star';
  const locked=g.sleep>0||g.lashTimer>0;
  if($('blink').disabled!==locked)$('blink').disabled=locked;
- $('blink').classList.toggle('needed',wind);
- $('drops').classList.toggle('needed',star);
+ stageUI();
  put('chain','×'+g.chain);if($('chain').hidden!==(g.chain<2))$('chain').hidden=g.chain<2;
  if(g.demo)put('exitDemo','Завершить показ · '+Math.ceil(18-g.t)+' с');
  if($('meter').getAttribute('aria-valuenow')!==String(value)){
@@ -1418,8 +2174,10 @@ function updateUI(){
  let hint;
  if(g.demo)hint='Ускоренный показ';
  else if(g.sleep>0)hint='Тихо, глазик отдыхает…';
+ else if(g.won||g.quest||(!g.started&&g.level>1))hint=taskText();
  else if(wind)hint='Ветер! Нажми «Моргнуть» · '+Math.ceil(g.event.end-g.elapsed)+' с';
  else if(star)hint='Капни на звезду · '+Math.ceil(g.event.end-g.elapsed)+' с';
+ else if(g.tool===4)hint='Забылочка снимает кристаллы и затмение';
  else if(g.tool===1&&g.wet<=15)hint='Выбери капли и увлажни глаз!';
  else if(g.tool===1)hint=dust?'Смахни пыльцу с верхних ресниц':'Проведи щёточкой по верхним ресницам';
  else if(g.wet<25)hint='Глаз сохнет! Скорее капай!';
@@ -1427,7 +2185,7 @@ function updateUI(){
  else if(dust)hint='На ресницах пыльца. Выбери щёточку';
  else hint=touchMode?'Коснись глаза и удерживай палец':'Зажми левую кнопку мыши над глазом';
  put('tip',hint);
- const mouse=!touchMode&&!g.demo&&!g.event&&g.sleep<=0&&!dust&&g.tool===0&&g.wet>=25;
+ const mouse=!touchMode&&!g.demo&&!g.event&&!g.quest&&!g.won&&(g.level===1||g.started)&&g.sleep<=0&&!dust&&g.tool===0&&g.wet>=25;
  if($('mouse').hasAttribute("hidden")===mouse)$('mouse').toggleAttribute("hidden",!mouse)
 }
 function resetPress(){
@@ -1438,44 +2196,21 @@ function resetPress(){
  updateCursor()
 }
 function choose(tool){
- if(g.demo||g.paused||g.sleep>0||g.over)return;
+ if(g.demo||g.paused||g.sleep>0||g.over||g.won||(tool===4&&g.free))return;
  if(tool===2&&g.cool>0)return;
  resetPress();startAudio();if(!g.speaking)vanish();
  if(tool===2){
   run();if(g.event?.type==='wind')safeBlink(true);
+  if(g.quest?.kind==='eclipse')g.quest.start=g.elapsed+3.6;
+  if(g.event?.type==='star'&&!g.free){g.event=null;g.nextQuest=g.elapsed+4.2}
   if(g.event?.type==='star'){g.event=null;g.eventCount--;g.nextEvent=g.elapsed+8}
+  for(const p of g.falling)if(p.spot)p.spot.pending=false;
   g.sleep=3.6;g.cool=25;g.falling=[];g.tool=0;g.keyboardComb=null;chord([523,392,330]);
  }else{g.tool=tool;g.keyboardComb=null;tone(504,tool===1?891:687,.14,.021)}
  syncTools();updateUI()
 }
-function openDialog(kind){
- if(g.demo){finishDemo(true);return}
- if(!g.over){quiet();g.speaking=0;vanish()}
- saveBest();syncVoiceSwitch();
- const over=g.over,help=kind==='help';
- g.paused=true;resetPress();
- put('title',over?(total()>g.lastBest?'Новый рекорд!':'Глазик уснул'):help?'Как играть':'Пауза');
- put('total',total());put('record','Рекорд '+high);
- $('how').hidden=over||!help;$('extras').hidden=over;
- $('gameSummary').hidden=!over&&!(!help&&g.started);
- const stats='Капли — '+g.hits+' · Пыльца — '+g.swept+' · Звёзды — '+g.starHits+' · Защита от ветра — '+g.blocks;
- put('gameSummary',(over?'«'+clips.sleep[2]+'»\n':'')+stats+(g.longest>1?' · Лучшая серия ×'+g.longest:''));
- $('again').hidden=!over&&(!g.started||help);
- $('resume').hidden=over;put('resume',help?'Понятно':g.started?'Продолжить':'К игре');
- put('again',over?'Ещё раз':'Начать заново');
- modal.classList.toggle('over',over);
- if(!modal.open)modal.showModal();
- (over?$('again'):$('resume')).focus({preventScroll:true});modal.scrollTop=0;
-}
-function returnToGame(restart=false){
- if(g.over&&!restart)return;
- quiet();modal.close();if(restart)newGame();g.paused=false;prior=performance.now();
- pointer.over=false;pointer.last=-200;
- if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
- updateCursor();render()
-}
 function updateCursor(){
- const valid=!g.demo&&pointer.over&&abs(pointer.x)<465&&pointer.y>-307&&pointer.y<245&&g.sleep<=0&&!g.paused&&!g.over;
+ const valid=!g.demo&&!g.won&&pointer.over&&abs(pointer.x)<(g.level===1?465:560)&&pointer.y>-338&&pointer.y<245&&g.sleep<=0&&!g.paused&&!g.over;
  const display=valid&&(!pointer.touch||g.held);
  cursor.hidden=!display;screen.classList.toggle('using',display&&!pointer.touch);
  if(display)cursor.style.transform='translate3d('+round(CX+pointer.x*S)+'px,'+round(CY+pointer.y*S)+'px,0)'
@@ -1484,63 +2219,65 @@ function setPointer(e){
  pointer.x=(e.clientX-CX)/S;pointer.y=(e.clientY-CY)/S;pointer.touch=e.pointerType==='touch';
  pointer.last=g.t;pointer.over=true;touchMode=pointer.touch;updateCursor()
 }
-function pop(x,y,type='bead',count=8){
+function pop(x,y,type='bead',count=8,eye=g.selected){
  for(let i=0;i<(reduced.matches?2:count);i++){
    const a=(Math.random()*.9+.05)*PI,v=80+Math.random()*165;
-   g.particles.push({type,x,y,vx:v*cos(a)*1.42,vy:-v*sin(a)-50,age:0,life:.4+Math.random()*.4,r:2+Math.random()*7,color:i%2?'#fffbd8':'#fff'})
+   g.particles.push({type,eye,x,y,vx:v*cos(a)*1.42,vy:-v*sin(a)-50,age:0,life:.4+Math.random()*.4,r:2+Math.random()*7,color:i%2?'#fffbd8':'#fff'})
  }
 }
-function label(x,y,text,color='#98ffff'){
- g.particles.push({type:'text',x:clamp(x,-286,286),y,vy:-73,vx:0,text,age:0,life:.89,color})
+function label(x,y,text,color='#98ffff',eye=g.selected){
+ g.particles.push({type:'text',eye,x:clamp(x,-286,286),y,vy:-73,vx:0,text,age:0,life:.89,color})
 }
-function hydrate(amount){
- const was=g.wet;
- g.wet=min(100,was+amount);
- afterRelief(was);
- if(g.wet===100&&(g.held||holdingKey))g.release=true;
- if(g.wet===100&&was<99){
-  if(g.t-g.fullAt>8){
+function hydrate(amount,i=g.selected){
+ const e=g.eyes[i],before=g.wet,was=e.wet;
+ e.wet=min(100,was+amount);afterRelief(before);
+ if(e.wet===100&&(g.held||holdingKey)&&i===g.selected)g.release=true;
+ if(e.wet===100&&was<99){
+  if(g.t-g.fullAt>8&&!g.quest){
     say('Глазик спасён!',1.4);chord([659,830,988]);g.fullAt=g.t;g.smile=1;
     for(const side of [-1,1])pop(side*315,28,'spark',11)
   }
-  if(g.held||holdingKey)g.release=true
+  if(i===g.selected&&(g.held||holdingKey))g.release=true
  }
- return g.wet-was
+ return e.wet-was
 }
-function cast(x,y){
- if(g.untilDrop>0||g.release||g.sleep>0||g.paused||g.over||g.tool!==0)return;
+function cast(x,y,i=g.selected){
+ const e=g.eyes[i];
+ if(g.untilDrop>0||g.release||g.sleep>0||g.paused||g.over||g.won||g.tool!==0)return;
  g.untilDrop=.53;
- if(abs(x)>376||y>atX(g.lids.down,x)+max(24,14/S)||y<-346){
+ if(abs(x)>391||y>atX(e.lids.down,x)+max(24,14/eyeScale(i))||y<-346){
    pop(x,y,'bead',4);say('Капай прямо на глазик',.89);return
  }
  // Шкала полна в момент стартового нажатия. Полёт первой капли входит в пять минут.
  const first=!g.started&&g.wet===100;
  run();
- const star=hitStar(x,y);
- const X=clamp(x,-354,351),p=atX(g.lids.up,X),q=atX(g.lids.down,X);
+ const star=hitStar(x,y,i),spot=targetPest(i,x,y);
+ const X=clamp(x,-354,351),p=atX(e.lids.up,X),q=atX(e.lids.down,X);
  const Y=mix(p,q,clamp((y-p+25)/max(5,q-p),.28,.89));
  const sy=min(Y-76,y-27);
- g.falling.push({x:X,y:sy,star,first,to:Y,age:0,duration:clamp(.14+sqrt((Y-sy)/11300),.16,.33)});
- g.nextBlink=max(g.t+.39,g.nextBlink);
+ g.falling.push({eye:i,spot,x:X,y:sy,star,first,to:Y,age:0,duration:clamp(.14+sqrt((Y-sy)/11300),.16,.33)});
+ e.nextBlink=max(g.t+.39,e.nextBlink);
  cursor.classList.add('pour')
 }
 function impact(d){
- const x=d.x,y=clamp(d.to,atX(g.lids.up,x)+2,atX(g.lids.down,x));
- const was=g.wet,plus=d.first?0:hydrate(d.star?25:18);
- if(d.first&&(g.held||holdingKey))g.release=true;
+ const e=g.eyes[d.eye],x=d.x,y=clamp(d.to,atX(e.lids.up,x)+2,atX(e.lids.down,x));
+ const was=e.wet,plus=d.first?0:hydrate(d.star?25:18,d.eye);
+ if(d.first&&d.eye===g.selected&&(g.held||holdingKey))g.release=true;
  if(!g.hits&&!d.star&&was>91)line('happy');
  else if(!d.star&&was>=30&&was<73&&g.wet>=76)line('happy');
- g.hits++;g.shine=1;g.react=.17;
+ g.hits++;e.shine=1;e.react=.17;
  tone(380,1100,.2,.05);tone(677,1160,.26,.022,.04);
- if(!reduced.matches)g.particles.push({type:'ring',x,y,vx:0,vy:0,age:0,life:.46});
- pop(x,y);if(plus>=1)label(x-67,y-30,'+'+round(plus)+'%');
+ if(!reduced.matches)g.particles.push({type:'ring',eye:d.eye,x,y,vx:0,vy:0,age:0,life:.46});
+ pop(x,y,'bead',8,d.eye);if(plus>=1)label(x-67,y-30,'+'+round(plus)+'%','#98ffff',d.eye);
+ clearPest(d)
 }
 function spawnDust(){
+ const eye=g.dust[0]?.eye??Math.floor(Math.random()*g.level);
  const slots=[.2,.308,.427,.542,.674,.793,.88].filter(u=>g.dust.every(d=>abs(u-d.u)>.06));
  const amount=min(6-g.dust.length,g.elapsed<30?3:4,slots.length);
  for(let i=0;i<amount;i++){
    const j=Math.floor(Math.random()*slots.length);
-   g.dust.push({u:slots.splice(j,1)[0]+(Math.random()-.5)*.023,born:g.t+.11*i})
+   g.dust.push({eye,u:slots.splice(j,1)[0]+(Math.random()-.5)*.023,born:g.t+.11*i})
  }
  if(amount){
   if(g.wet>=25&&!line('sneeze'))say('Пыльца на ресничках!',1.55);
@@ -1549,9 +2286,9 @@ function spawnDust(){
  g.nextDust=Infinity
 }
 function touchBrush(x,y){
- const radius=clamp(45/S,55,94),near=x>-378&&x<422&&abs(y-(atX(g.lids.up,x)-32))<radius+22;
+ const lid=g.eyes[g.selected].lids.up,radius=clamp(45/eyeScale(g.selected),55,118),near=x>-378&&x<422&&abs(y-(atX(lid,x)-32))<radius+22;
  if(!near)return;
- run();if(g.comb.length<90)g.comb.push({x,t:g.t});
+ run();if(g.comb.length<90)g.comb.push({x,t:g.t,eye:g.selected});
  const slot=round((x+356)/44);
  if(!g.coverage.has(slot)){
    g.coverage.add(slot);
@@ -1562,7 +2299,8 @@ function touchBrush(x,y){
  }
  const before=g.dust.length;
  g.dust=g.dust.filter(d=>{
-   const [dx,dy]=dustPos(d,g.lids.up);
+   if(d.eye!==g.selected)return true;
+   const [dx,dy]=dustPos(d,lid);
    if(hypot(dx-x,dy-y)>radius)return true;
    pop(dx,dy,'spark',7);label(dx,dy-14,'+5','#ffe777');
    tone(880,1319,.29,.036);g.extra+=5;g.swept++;return false
@@ -1581,51 +2319,76 @@ function combTo(x,y){
  for(let i=1;i<=steps;i++)touchBrush(mix(a,x,i/steps),mix(b,y,i/steps));
  g.lastBrush=[x,y]
 }
-function keyboardStroke(dir){
+function keyboardStroke(dir,i=g.dust[0]?.eye??lowest()){
  if(g.sleep||g.paused||g.over||g.keyboardComb)return;
- choose(1);g.keyboardComb={dir,t:0};run()
+ choose(1);g.selected=i;g.keyboardComb={dir,t:0,eye:i};run()
 }
-function brushed(u){
+function brushed(u,eye){
  if(!g.comb.length)return 0;
- let x=loc(g.lids.up,u)[0],v=0;
+ let x=loc(g.eyes[eye].lids.up,u)[0],v=0;
  for(let i=g.comb.length-1;i>=0;i--){
   const a=g.comb[i],age=g.t-a.t;
-  if(abs(x-a.x)<55){v=.38*(1-ease(age/.41))*(1-abs(x-a.x)/55);break}
+  if(a.eye===eye&&abs(x-a.x)<55){v=.38*(1-ease(age/.41))*(1-abs(x-a.x)/55);break}
  }
  return v
 }
 function pointerAction(e){
  if(activePointer!==e.pointerId)return;
  setPointer(e);
- if(g.tool===1)combTo(pointer.x,pointer.y);
+ if(g.tool===1)combTo(...localPoint(g.selected,pointer.x,pointer.y))
 }
 screen.addEventListener('pointermove',e=>{
- if(g.paused||g.over||g.demo)return;
+ if(g.paused||g.over||g.demo||g.won)return;
  if(activePointer===null){if(e.pointerType!=='touch')setPointer(e)}
  else pointerAction(e)
 });
 screen.addEventListener('pointerdown',e=>{
  advance(performance.now());
- if(g.demo||e.button!==0||activePointer!==null||g.paused||g.sleep>0||g.over||g.keyboardComb)return;
+ if(g.demo||e.button!==0||activePointer!==null||g.paused||g.sleep>0||g.over||g.won||g.keyboardComb)return;
  e.preventDefault();startAudio();
  activePointer=e.pointerId;screen.setPointerCapture(e.pointerId);g.held=true;setPointer(e);
- if(g.tool===1)combTo(pointer.x,pointer.y);
- else {if(g.untilDrop<=.36)g.untilDrop=0;cast(pointer.x,pointer.y)}
+ const i=eyeAt(pointer.x,pointer.y);g.selected=i;
+ const [x,y]=localPoint(i,pointer.x,pointer.y);
+ if(g.tool===1)combTo(x,y);
+ else if(g.tool===4){g.held=false;useCharm(i,x,y)}
+ else {if(g.untilDrop<=.36||g.quest?.kind==='pink'||g.falling.some(p=>p.eye!==g.selected))g.untilDrop=0;cast(x,y,i)}
 });
 screen.addEventListener('pointerleave',()=>{if(activePointer===null){pointer.over=false;updateCursor()}});
 for(const name of ['pointerup','pointercancel','lostpointercapture'])screen.addEventListener(name,e=>{
  if(e.pointerId===activePointer){advance(performance.now());if(name==='pointerup'&&g.tool===1)pointerAction(e);resetPress()}
 });
+function keyTarget(index){
+ if(g.sleep||g.keyboardComb||index>=g.level)return;
+ startAudio();
+ if(g.tool===4){g.selected=index;useCharm(index);return}
+ if(g.tool===1){keyboardStroke(1,index);return}
+ g.selected=index;const e=g.eyes[index],q=g.quest;
+ const spot=q?.kind==='pink'&&q.eyes[0]===index&&q.spots.find(s=>!s.hit&&!s.pending);
+ const target=spot?pestPos(spot,index):g.event?.eye===index&&starPos()||[e.gx,e.gy];
+ if(g.untilDrop<=.36||g.quest?.kind==='pink'||g.falling.some(p=>p.eye!==g.selected))g.untilDrop=0;
+ cast(...target,index)
+}
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||g.paused||g.over)return;
- advance(performance.now());if(g.paused||g.over)return;
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||g.paused||g.over||g.won)return;
+ advance(performance.now());if(g.paused||g.over||g.won)return;
  if(g.demo){if(e.code==='Escape'){e.preventDefault();finishDemo()}else if(e.code==='KeyM')toggleSound();return}
  if(e.code==='Digit4'||e.code==='KeyB'){e.preventDefault();safeBlink();return}
  if(e.code==='Escape'){e.preventDefault();openDialog('pause');return}
+ if(e.code==='KeyL'){openDialog('map');return}
  if(e.code==='KeyM'){toggleSound();return}
+ if(e.code==='Digit5'){choose(4);return}
+ const n=['KeyQ','KeyW','KeyE','KeyR'].indexOf(e.code);
+ if(n!==-1){e.preventDefault();keyTarget(n);return}
  if(e.code==='Space'){
    if(document.activeElement?.matches('button:focus-visible'))return;
-   e.preventDefault();if(g.sleep<=0){choose(0);holdingKey=true;cast(...(starPos()||[g.gx,g.gy]))}return
+   e.preventDefault();if(g.sleep>0)return;
+   if(g.tool===4&&isHeavy(g.quest)){
+     if(g.quest.kind==='ice')keyTarget(taskEye(g.quest));
+     else say('Нажимай Q, W, E, R в порядке вспышек',1.5);
+     return
+   }
+   choose(0);holdingKey=true;
+   keyTarget(g.event?.type==='star'?g.event.eye:g.quest?.kind==='pink'?taskEye(g.quest):lowest());return
  }
  if(/^Digit[123]$/.test(e.code)){choose(+e.code.slice(-1)-1);return}
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();keyboardStroke(e.code==='ArrowRight'?1:-1)}
@@ -1634,12 +2397,18 @@ window.addEventListener('keyup',e=>{if(e.code==='Space'){holdingKey=false;g.rele
 $('drops').onclick=()=>choose(0);$('brush').onclick=()=>choose(1);
 $('mask').onclick=()=>{advance(performance.now());choose(2)};
 $('blink').onclick=()=>{advance(performance.now());safeBlink()};
+$('charm').onclick=()=>{choose(4);if(!isHeavy(g.quest))say('Сохрани для кристаллов и затмения',1.6)};
+$('repeat').onclick=()=>repeatPattern(true);
+$('route').onclick=()=>openDialog('map');$('mapLink').onclick=()=>openDialog('map');
+$('nextLevel').onclick=advanceLevel;
+for(let i=1;i<=4;i++)$('face'+i).onclick=()=>{startAudio();launch(i,false,g.won&&i===g.level+1?total():0)};
+$('free').onclick=()=>{startAudio();launch(g.level,true)};
 $('demoButton').onclick=showDemo;$('exitDemo').onclick=()=>finishDemo();
 $('speech').onclick=()=>{quiet();voiceAllowed=!voiceAllowed;save('voice',voiceAllowed?'on':'off');
  if(voiceAllowed&&!enabled)toggleSound();syncVoiceSwitch();if(voiceAllowed){startAudio();playVoice('oh')}};
 $('pause').onclick=()=>openDialog('pause');$('help').onclick=()=>openDialog('help');
 $('sound').onclick=toggleSound;$('resume').onclick=()=>returnToGame();$('again').onclick=()=>returnToGame(true);
-modal.addEventListener('cancel',e=>{e.preventDefault();if(!g.over)returnToGame()});
+modal.addEventListener('cancel',e=>{e.preventDefault();if(!g.over&&!g.won)returnToGame()});
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){quiet();if(g.demo)finishDemo(true)}
  if(document.hidden&&g.started&&!g.paused&&!g.over)openDialog('pause');
@@ -1647,7 +2416,70 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('blur',()=>{resetPress();pointer.over=false;updateCursor()});
 window.addEventListener('pagehide',saveBest);
-// Продвижение времени отделено от отрисовки. Таймер не растёт на паузе.
+// У каждого глаза собственные веки, влага, реакция на касание и направление взгляда.
+function moveEye(e,dt,follow){
+ const t=g.t,id=e.id;
+ e.shine=max(0,e.shine-dt*1.45);e.smile=max(0,e.smile-dt*1.05);
+ const [x,y,,d]=hero().layout[id],slow=reduced.matches?.32:1;
+ let tx=g.gazeX*d,ty=g.gazeY;
+ if(follow){
+   tx=Math.tanh((pointer.x-x*.45)/(g.level===1?380:510))*125*d;
+   ty=Math.tanh((pointer.y-y*.6)/(g.level===1?240:325))*62-8
+ }
+ const speed=1-exp(-dt*(follow?12:9));
+ e.gx=mix(e.gx,tx*slow,speed);e.gy=mix(e.gy,ty*slow,speed);
+ const dry=1-ease((e.wet-4)/68),critical=1-ease(e.wet/23);
+ if(g.level===2&&id===1&&g.eyes[0].natural===t){
+   e.blink=0;e.nextBlink=g.eyes[0].nextBlink
+ }
+ if((g.level!==2||id===0)&&t>e.nextBlink&&!g.sleep&&(!g.held||g.tool!==1)&&!g.falling.some(p=>p.eye===id)&&!g.keyboardComb){
+   e.natural=t;e.blink=0;e.nextBlink=t+(3.1+Math.random()*2.8)*(1-.59*dry);
+   e.double=!e.double&&Math.random()<.155+.24*dry;if(e.double)e.nextBlink=t+.41
+ }
+ e.blink+=dt;
+ if(e.react>0&&(e.react-=dt)<=0&&!g.sleep){
+   e.blink=0;e.nextBlink=t+3.65;e.double=false
+ }
+ let blink=e.blink<.096?ease(e.blink/.096):1-ease((e.blink-.12)/.163);
+ if(reduced.matches)blink*=.46;
+ if(g.sleep>0)blink=max(blink,ease(min(g.sleep,3.6-g.sleep)/.3));
+ if(g.lashTimer>0)blink=max(blink,ease(min(.67-g.lashTimer,g.lashTimer)/.16));
+ if(g.demo&&t>15.5)blink=max(blink,ease((t-15.5)*2));
+ const trouble=activeOn(id),strain=trouble?(g.quest.kind==='stye'?.22:g.quest.kind==='pink'?.1:.045):0;
+ const twitch=reduced.matches?0:(dry+strain)*(.012+.04*critical)*sin(t*38)*pow(max(0,sin(t*3)),3);
+ const joy=max(g.smile,e.smile);
+ e.open=clamp((1-blink)*(1-.31*dry-.17*critical-.042*joy+twitch-.07*g.scold-strain));
+ e.lids=lids(e.open,19*joy+13*dry+10*critical)
+}
+function drain(dt){
+ const before=g.wet;
+ for(const e of g.eyes){
+   e.wet=max(0,e.wet-dt*100/DRY_TIME);
+   if(e.wet<1e-8)e.wet=0
+ }
+ checkVoice(before,g.wet);
+ if(g.elapsed>=g.nextDust&&!g.quest&&(g.free||!g.event))spawnDust();
+ campaignStep();
+ if(g.eyes.some(e=>e.wet===0&&!g.falling.some(d=>d.eye===e.id))){
+   g.over=true;
+   for(const e of g.eyes){e.open=0;e.lids=lids(0)}
+   updateUI();render();chord([440,349,294]);playVoice('sleep');openDialog('end')
+ }
+}
+function rest(dt){
+ const before=g.wet,used=min(g.sleep,dt);
+ if(g.quest&&!isHeavy(g.quest))g.quest.freezeAt+=used;
+ g.sleep=max(0,g.sleep-dt);
+ for(const e of g.eyes)e.wet=min(100,e.wet+used*12);
+ afterRelief(before);
+ if(g.sleep<=1e-8){
+   g.sleep=0;
+   for(const e of g.eyes){e.nextBlink=g.t+4;e.shine=1;e.blink=2}
+   g.smile=.85;g.nextDust=max(g.nextDust,g.elapsed+4);g.nextEvent=max(g.nextEvent,g.elapsed+3);
+   if(g.quest?.kind==='eclipse'){g.quest.start=g.elapsed;g.quest.step=0;g.quest.beat=-1}
+   syncTools();chord([523,659,784]);say('Глазик отдохнул!')
+ }
+}
 function tick(dt,update=true){
  if(g.paused||g.over)return;
  g.t+=dt;
@@ -1655,70 +2487,37 @@ function tick(dt,update=true){
  g.lashTimer=max(0,g.lashTimer-dt);g.blinkBonus=max(0,g.blinkBonus-dt);
  g.speaking=max(0,g.speaking-dt);g.scold=max(0,g.scold-dt*.5);
  if(g.demo){previewStep();if(!g.demo)return}
- g.shine=max(0,g.shine-dt*1.45);g.smile=max(0,g.smile-dt*1.05);
+ g.smile=max(0,g.smile-dt*1.05);
  g.untilDrop=max(0,g.untilDrop-dt);
  if(g.untilDrop<.39&&cursor.classList.contains('pour'))cursor.classList.remove('pour');
  if(g.notice>0&&(g.notice-=dt)<=0)vanish();
- if(g.started){
+ if(g.won&&g.t>=g.endAt){openDialog('win');return}
+ if(g.started&&!g.won){
    g.elapsed+=dt;
-   if(g.cool>0){
-    g.cool=max(0,g.cool-dt);if(g.cool===0)syncTools()
-   }
-   if(g.sleep>0){
-     g.sleep=max(0,g.sleep-dt);
-     const before=g.wet;g.wet=min(100,g.wet+dt*12);
-     afterRelief(before);
-     if(g.sleep===0){
-       g.nextBlink=t+4;g.smile=.85;g.shine=1;g.blink=2;g.nextDust=max(g.nextDust,g.elapsed+4);g.nextEvent=max(g.nextEvent,g.elapsed+3);
-       syncTools();chord([523,659,784]);say('Глазик отдохнул!')
-     }
-   }else{
-     const before=g.wet;
-     g.wet=max(0,before-dt*100/DRY_TIME);if(g.wet<1e-8)g.wet=0;
-     checkVoice(before,g.wet);
-     if(g.elapsed>=g.nextDust)spawnDust();
-     nextEvent();
-   }
-   if(g.wet===0&&!g.falling.length){g.over=true;g.open=0;g.lids=lids(0);updateUI();render();chord([440,349,294]);playVoice('sleep');openDialog('end');return}
+   if(g.cool>0){g.cool=max(0,g.cool-dt);if(g.cool===0)syncTools()}
+   if(g.sleep>0)rest(dt);else drain(dt);
+   if(g.over)return
  }
- if(g.t>=g.lookAt){
+ if(t>=g.lookAt){
    g.lookAt=t+1.5+Math.random()*3.45;
    g.gazeX=(Math.random()-.5)*67;g.gazeY=-9+(Math.random()-.5)*24
  }
  const follow=(pointer.over||pointer.touch)&&!g.sleep&&t-pointer.last<(pointer.touch?1.6:5.5);
- const tx=follow?Math.tanh(pointer.x/380)*125:g.gazeX,ty=follow?Math.tanh(pointer.y/240)*62-8:g.gazeY;
- const followSpeed=1-exp(-dt*(follow?12:9));
- g.gx=mix(g.gx,reduced.matches?tx*.31:tx,followSpeed);
- g.gy=mix(g.gy,reduced.matches?ty*.31:ty,followSpeed);
- const dry=1-ease((g.wet-4)/68),critical=1-ease(g.wet/23);
- if(t>g.nextBlink&&!g.sleep&&(!g.held||g.tool!==1)&&!g.falling.length&&!g.keyboardComb){
-   g.blink=0;g.nextBlink=t+(3.1+Math.random()*2.8)*(1-.59*dry);
-   g.double=!g.double&&Math.random()<.155+.24*dry;if(g.double)g.nextBlink=t+.41
+ if(g.react>0){g.eyes.forEach(e=>e.react=g.react);g.react=0}
+ for(const e of g.eyes)moveEye(e,dt,follow);
+ if(!g.won&&(g.held||holdingKey)&&g.tool===0&&g.untilDrop<=0&&!g.release&&g.eyes[g.selected].open>.3){
+   if(holdingKey)keyTarget(g.selected);else cast(...localPoint(g.selected,pointer.x,pointer.y))
  }
- g.blink+=dt;
- if(g.react>0&&(g.react-=dt)<=0&&!g.sleep){
-   g.blink=0;g.nextBlink=t+3.65;g.double=false
- }
- let blink=g.blink<.096?ease(g.blink/.096):1-ease((g.blink-.12)/.163);
- if(reduced.matches)blink*=.46;
- if(g.sleep>0)blink=max(blink,ease(min(g.sleep,3.6-g.sleep)/.3));
- if(g.lashTimer>0)blink=max(blink,ease(min(.67-g.lashTimer,g.lashTimer)/.16));
- if(g.demo&&g.t>15.5)blink=max(blink,ease((g.t-15.5)*2));
- const twitch=reduced.matches?0:dry*(.012+.04*critical)*sin(t*38)*pow(max(0,sin(t*3)),3);
- g.open=clamp((1-blink)*(1-.31*dry-.17*critical-.042*g.smile+twitch-.07*g.scold));
- g.lids=lids(g.open,19*g.smile+13*dry+10*critical);
- if((g.held||holdingKey)&&g.tool===0&&g.untilDrop<=0&&!g.release&&g.open>.30){
-   if(holdingKey)cast(g.gx,g.gy);else cast(pointer.x,pointer.y)
- }
- if(g.keyboardComb){
+ if(g.keyboardComb&&!g.won){
    const k=g.keyboardComb;k.t=clamp(k.t+dt/.76);
-   const [x,y]=loc(g.lids.up,k.dir>0?k.t:1-k.t);combTo(x,y-33);
+   const [x,y]=loc(g.eyes[k.eye].lids.up,k.dir>0?k.t:1-k.t);combTo(x,y-33);
    if(k.t===1){g.keyboardComb=null;g.lastBrush=null;g.coverage.clear()}
  }
  g.comb=g.comb.filter(a=>t-a.t<.43);
  g.falling=g.falling.filter(p=>{
+   if(g.won)return false;
    p.age+=dt;if(p.age<p.duration)return true;
-   if(g.open<.23&&p.age<p.duration+.27)return true;
+   if(g.eyes[p.eye].open<.23&&p.age<p.duration+.27)return true;
    impact(p);return false
  });
  g.particles=g.particles.filter(p=>{
@@ -1729,27 +2528,64 @@ function tick(dt,update=true){
  });
  if(update)updateUI()
 }
+function smallMeter(c,e,x,y,k){
+ const size=clamp(S/.57,.78,1.14),width=clamp(235*k*S,44,91),h=6*size;
+ c.save();c.translate(x,y+201*k);c.scale(1/S,1/S);
+ const r=width*.5;
+ draw(c,'M'+(-r)+' 0H'+r,null,'#412543',h+3);
+ draw(c,'M'+(-r)+' 0H'+r,null,'#fffcdf',h);
+ if(e.wet>0)draw(c,'M'+(-r)+' 0H'+(width*e.wet/100-r),null,e.wet>25?'#25c6eb':'#fa5a65',h-.6);
+ if(g.quest?.kind==='eclipse'){
+   c.font='700 '+max(12,14*size)+'px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=3;
+   c.strokeStyle='#412543';c.fillStyle='#fff4d4';
+   c.strokeText('QWER'[e.id],-r-14,1);c.fillText('QWER'[e.id],-r-14,1)
+ }
+ c.restore()
+}
+function drawOne(c,e,t){
+ const i=e.id,[x,y,k,d,hue]=hero().layout[i],scale=S*k;
+ const trouble=activeOn(i);
+ let wet=e.wet;
+ if(trouble&&g.quest.kind==='pink')wet=min(wet,16+(3-spotCount(g.quest))*13);
+ if(trouble&&g.quest.kind==='stye')wet=min(wet,49);
+ c.save();c.translate(x,y);c.scale(k*d,k);
+ paintEye(c,{lids:e.lids,open:e.open,wet:wet/100,gx:e.gx,gy:e.gy,t,
+  pupil:79-14*ease((50-e.wet)/45)+sin(t*1.24)*2.15+e.shine*8.2+g.smile*5,flash:e.shine,
+  steady:e.open===1&&g.smile===0&&!g.comb.length,brushed:u=>brushed(u,i),slot:i,hue,scale});
+ if(!g.sleep&&g.level===1)drawHeat(c,t,ease((64-e.wet)/54),1-ease(e.wet/26),g.scold);
+ if(g.level===1)glitter(c,t,wet/100);
+ if(wet>75&&e.open>.41){
+   for(const [u,r] of [[.18,6],[.77,5],[.788,9]]){
+     const [X,Y]=loc(e.lids.down,u),v=ease((wet-75)/24)*r;
+     oval(c,X,Y-3,v,v*.68,'#b5faffbb',-.14,'#ffffffbb',1.35);oval(c,X-v*.25,Y-v*.25-3,v*.36,v*.22,'#fff')
+   }
+ }
+ for(const grain of g.dust)if(grain.eye===i&&g.t>=grain.born)drawDust(c,grain,e.lids.up,g.t,scale);
+ if(!g.over){
+  if(g.event?.eye===i&&g.event.type==='star')drawEvent(c,t);
+  showQuest(c,e,t)
+ }
+ for(const v of g.falling)if(v.eye===i){
+   const a=min(1,v.age/v.duration);drop(c,v.x,mix(v.y,v.to,a*a),(16+2*a)*clamp(.9/scale,1,1.95),1.12+.26*a)
+ }
+ for(const p of g.particles)if(p.eye===i)sprinkle(c,p,scale,d);
+ if(g.sleep>0)drawSleep(c,g.sleep,t);
+ c.restore();
+ if(g.level>1&&!g.over&&!g.sleep&&!g.won)smallMeter(c,e,x,y,k)
+}
 function render(){
  const c=ctx,t=reduced.matches?0:g.t;
  c.clearRect(-marginX-3,-marginY*1.3,marginX*2+6,marginY*2.7);
- paintEye(c,{lids:g.lids,open:g.open,wet:g.wet/100,gx:g.gx,gy:g.gy,t,
-   pupil:79-14*ease((50-g.wet)/45)+sin(t*1.24)*2.15+g.shine*8.2+g.smile*5,flash:g.shine,steady:g.open===1&&g.smile===0&&!g.comb.length,brushed});
- if(!g.sleep)drawHeat(c,t,ease((64-g.wet)/54),1-ease(g.wet/26),g.scold);
- glitter(c,t,g.wet/100);
- if(g.wet>75&&g.open>.41){
-   for(const [u,r] of [[.18,6],[.77,5],[.788,9]]){
-     const [x,y]=loc(g.lids.down,u);
-     const v=ease((g.wet-75)/24)*r;
-     oval(c,x,y-3,v,v*.68,'#b5faffbb',-.14,'#ffffffbb',1.35);oval(c,x-v*.25,y-v*.25-3,v*.36,v*.22,'#fff')
+ for(const e of g.eyes)drawOne(c,e,t);
+ expression(c,g.level,t,g.smile,!!g.quest||g.wet<20||g.over,g.speaking>0);
+ if(!g.over&&g.event?.type==='wind')drawEvent(c,t);
+ if(g.won){
+   const age=1-clamp((g.endAt-g.t)/1.52);
+   for(let j=0;j<36;j++){
+     let a=j*2.4,r=395+(j%7)*39+(reduced.matches?0:age*128);
+     gem(c,cos(a)*r,sin(a)*r*.65,7+(j%11),['#fffeba','#fff','#72fbff','#ff879e'][j%4],a+t)
    }
  }
- for(const d of g.dust)if(g.t>=d.born)drawDust(c,d,g.lids.up,g.t);
- if(!g.over)drawEvent(c,t);
- for(const d of g.falling){
-   const a=min(1,d.age/d.duration);drop(c,d.x,mix(d.y,d.to,a*a),16+2*a,1.12+.26*a)
- }
- for(const p of g.particles)sprinkle(c,p);
- if(g.sleep>0)drawSleep(c,g.sleep,t)
 }
 // Делим длинный кадр на короткие шаги симуляции. Рисуем только итоговый кадр.
 function advance(now){
@@ -1774,7 +2610,14 @@ function frame(now){
 }
 window.addEventListener('resize',()=>{resize();resetPress();render()});
 resize();newGame();render();prior=performance.now();requestAnimationFrame(frame);
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('demo')==='1')openDialog('help');
+if(typeof location!=='undefined'){
+ const params=new URLSearchParams(location.search),n=Number(params.get('level')||read('level','1'));
+ if(Number.isInteger(n)&&n>=1&&n<=4&&(n!==1||params.get('free')==='1')){
+  newGame(n,params.get('free')==='1');render()
+ }
+ if(params.get('demo')==='1')openDialog('help');
+ else if(params.get('heroes')==='1')openDialog('map')
+}
 
 })();
 </script>
