@@ -1,0 +1,2 @@
+# GM04C
+Previous renderer integration CI run 51553507575 completed SUCCESS. New test commit 761bd5f4ec5cb593a6f55548711bc98e483fb112 adds Chromium character smoke for desktop/mobile, opt-in, synthetic PNG upload, invalid image fallback, reduced motion, panel bounds, close and canvas visibility. New CI results pending verification. Synthetic fixture is not original Mira WebP; actual portrait and full gameplay NOT TESTED. No renderer changes or main changes. Next verify new CI and repair reproducible defects.
