@@ -18,7 +18,12 @@ input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;if(!['i
 image.addEventListener('load',()=>{image.hidden=false;status.textContent=url?'Локальный портрет':'Мира AV-01';animate();});
 image.addEventListener('error',()=>{stop();image.hidden=true;status.textContent=url?'Не удалось загрузить портрет':'Выберите локальный портрет Миры';release();});
 close.addEventListener('click',()=>{closed=true;stop();motion.removeEventListener('change',animate);release();panel.remove();});
-panel.append(label,image,status,input,close);document.body.append(panel);
+const condition=document.createElement('p');condition.setAttribute('aria-live','off');condition.style.cssText='font:12px system-ui;margin:4px 0';
+const focus=document.createElement('button');focus.textContent='К глазам';focus.onclick=()=>{document.getElementById('scene')?.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});document.getElementById('blink')?.focus({preventScroll:true});};
+function sync(){const d=document.getElementById('tear-film-status')?.dataset;if(!d||d.wet===undefined)return;const value='Влага '+d.wet+'% · Плёнка '+d.stability+'% · Раздражение '+d.irritation+'%';if(condition.textContent!==value)condition.textContent=value;}
+const observer=new MutationObserver(sync);const source=document.getElementById('tear-film-status');if(source)observer.observe(source,{attributes:true,attributeFilter:['data-wet','data-stability','data-irritation']});sync();
+close.addEventListener('click',()=>observer.disconnect());
+panel.append(label,image,status,condition,focus,input,close);document.body.append(panel);
 // Only a same-origin, explicitly deployed asset is eligible for automatic loading.
 if(location.protocol==='https:'||location.protocol==='http:')image.src=new URL('assets/Mira_AV01_portrait.webp',location.href).href;
 })();
