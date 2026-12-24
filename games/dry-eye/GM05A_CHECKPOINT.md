@@ -1,0 +1,2 @@
+# GM05A
+Baseline DE01F cd5dbf178066e139fa144b838cb3604001d16ae4, CI 51566890640. Commits 4bf35e60193782d0a31a95bb6ca78ae6f6a5cf6e and 7914f35b9cb9a08353e75b23cdfae596403c1c08 expose selected eye rounded state and bind opt-in Mira panel via MutationObserver, disconnect on close. Eye button scrolls to canvas and focuses blink; not a 3D camera. No new asset or facial reaction. New CI and dedicated presentation tests pending. Main untouched. FIELD NOT TESTED.
