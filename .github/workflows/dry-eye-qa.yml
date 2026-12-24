@@ -15,7 +15,8 @@ jobs:
           node-version: '22'
       - run: node --test games/dry-eye/tests/game.test.cjs
   browser:
-    runs-on: ubuntu-latest
+    # GM02D: Playwright 1.51.1 rejects ubuntu26.04 (run 51520860294).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
