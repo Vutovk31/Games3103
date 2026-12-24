@@ -1637,7 +1637,7 @@ function safeBlink(mask=false){
   pop(-264,5,'spark',8);pop(266,-33,'spark',8);chord([587,784,988]);
   if(!line('saved'))say('Ветер пролетел мимо!',1.25)
  }else if(!mask&&g.wet<100&&g.blinkBonus<=0){
-  const gain=max(...g.eyes.map(e=>hydrate(2,e.id)));g.blinkBonus=12;
+  const gain=max(...g.eyes.map(e=>hydrate(2,e.id,'blink')));g.blinkBonus=12;
   if(gain>=.5)label(0,40,'+'+round(gain)+'%')
  }
  updateUI()
@@ -2231,9 +2231,9 @@ function pop(x,y,type='bead',count=8,eye=g.selected){
 function label(x,y,text,color='#98ffff',eye=g.selected){
  g.particles.push({type:'text',eye,x:clamp(x,-286,286),y,vy:-73,vx:0,text,age:0,life:.89,color})
 }
-function hydrate(amount,i=g.selected){
+function hydrate(amount,i=g.selected,action='idle'){
  const e=g.eyes[i],before=g.wet,was=e.wet;
- e.wet=min(100,was+amount);if(e.film){const f=window.TearFilm.step({...e.film,wet:was},0,amount===2?'blink':'drop');e.film={...f,wet:e.wet};}afterRelief(before);
+ e.wet=min(100,was+amount);if(e.film){const f=window.TearFilm.step({...e.film,wet:was},0,action);e.film={...f,wet:e.wet};}afterRelief(before);
  if(e.wet===100&&(g.held||holdingKey)&&i===g.selected)g.release=true;
  if(e.wet===100&&was<99){
   if(g.t-g.fullAt>8&&!g.quest){
@@ -2264,7 +2264,7 @@ function cast(x,y,i=g.selected){
 }
 function impact(d){
  const e=g.eyes[d.eye],x=d.x,y=clamp(d.to,atX(e.lids.up,x)+2,atX(e.lids.down,x));
- const was=e.wet,plus=d.first?0:hydrate(d.star?25:18,d.eye);
+ const was=e.wet,plus=d.first?0:hydrate(d.star?25:18,d.eye,'drop');
  if(d.first&&d.eye===g.selected&&(g.held||holdingKey))g.release=true;
  if(!g.hits&&!d.star&&was>91)line('happy');
  else if(!d.star&&was>=30&&was<73&&g.wet>=76)line('happy');
