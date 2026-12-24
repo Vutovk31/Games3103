@@ -36,3 +36,25 @@ jobs:
 
       - run: node games/dry-eye/tests/mira-state.cjs
       - run: node games/dry-eye/tests/mira-view.cjs
+
+  package-beta:
+    needs: [regression, browser]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package tested runtime
+        run: |
+          mkdir -p dist/runtime
+          cp -a games/dry-eye/. dist/runtime/
+          rm -rf dist/runtime/tests
+          find dist/runtime -name '*CHECKPOINT.md' -delete
+          printf '%s\n' 'Open index.html in Chromium. For Mira open index.html?level=1&free=1&view=mira and import the separately supplied WebP assets together. Original Mira assets are not included.' > dist/runtime/START.txt
+          (cd dist/runtime && zip -qr ../Dry-Eye-Beta.zip .)
+          (cd dist && sha256sum Dry-Eye-Beta.zip > SHA256.txt && unzip -t Dry-Eye-Beta.zip)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dry-Eye-Beta
+          path: |
+            dist/Dry-Eye-Beta.zip
+            dist/SHA256.txt
+          if-no-files-found: error
