@@ -36,6 +36,7 @@ jobs:
 
       - run: node games/dry-eye/tests/mira-state.cjs
       - run: node games/dry-eye/tests/mira-view.cjs
+      - run: node games/dry-eye/tests/zero-config.cjs
 
   package-beta:
     needs: [regression, browser]
