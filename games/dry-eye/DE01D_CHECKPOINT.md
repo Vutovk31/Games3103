@@ -1,0 +1,2 @@
+# DE01D
+Baseline DE01C CI 51565763038 success. Source inspection confirmed hydrate(8) for lash cleaning and bonus was incorrectly classified as drop by amount-based inference. Fixed in fcd29fdd04333e1db793e183e46ce58358f3e679: explicit blink/drop at respective call sites; other hydration defaults idle; legacy wet unchanged. New CI and gameplay browser acceptance pending. No FIELD PASS. Main untouched.
