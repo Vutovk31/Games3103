@@ -1,0 +1,2 @@
+# GM05D
+Run 51569102680 failed only mira-state test waiting for synthetic discomfort label; regression and prior browser steps passed. Likely race: active simulation overwrites injected dataset before locator sees it. Test now pauses using Escape, injects synthetic irritation, asserts label, resumes before navigation. New CI required to confirm diagnosis. No production code or assets changed. Main untouched. FIELD NOT TESTED.
