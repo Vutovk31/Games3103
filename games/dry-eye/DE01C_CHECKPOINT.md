@@ -1,0 +1,2 @@
+# DE01C
+Baseline CI 51565130671 success. Integration commit e10253c376919b114ed7cca3327ee55028ac7801. Per-eye film state initialized on newGame; tick updates stability/irritation; hydrate updates film; legacy wet remains authoritative; status shown in UI. No new CI verified yet. Action classification currently inferred from amount (2 = blink); review other hydrate callers. Persistence of new state not implemented. Verify script ordering, UI layout, pause/reset, and regression in next CI. Main untouched. FIELD NOT TESTED.
