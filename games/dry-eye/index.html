@@ -2155,6 +2155,7 @@ function syncTools(){
 }
 function put(id,value){const e=$(id);if(e.textContent!==String(value))e.textContent=String(value)}
 function updateUI(){
+ const session=document.getElementById('tear-film-status');if(session){session.dataset.phase=g.over?'lost':g.won?'won':g.paused?'paused':g.started?'playing':'ready';session.dataset.elapsed=String(Math.floor(g.elapsed));session.dataset.drops=String(g.hits);}
  const film=g.eyes[g.selected]?.film;
  if(film){let info=document.getElementById('tear-film-status');if(!info){info=document.createElement('div');info.id='tear-film-status';info.style.cssText='position:fixed;bottom:4px;left:8px;z-index:5;font:12px system-ui;color:inherit;pointer-events:none';document.body.append(info);}info.textContent='Плёнка: '+Math.round(film.stability)+'% · Раздражение: '+Math.round(film.irritation)+'%';info.dataset.wet=String(Math.round(g.eyes[g.selected].wet));info.dataset.stability=String(Math.round(film.stability));info.dataset.irritation=String(Math.round(film.irritation));}
  const value=g.wet>0?max(1,Math.ceil(g.wet-1e-7)):0;
