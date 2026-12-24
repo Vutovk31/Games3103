@@ -1623,6 +1623,7 @@ function hitStar(x,y,i){
  if(!line('perfect'))say('В яблочко! +'+(10*g.chain),1.25);
  return true
 }
+function emitMiraAction(action){if(typeof document!=='undefined'&&typeof document.dispatchEvent==='function'&&typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('mira:action',{detail:action}));}
 function safeBlink(mask=false){
  if(g.demo||g.over||g.won||g.paused||(!mask&&(g.sleep>0||g.lashTimer>0)))return;
  run();
@@ -1630,7 +1631,7 @@ function safeBlink(mask=false){
   startAudio();tone(550,320,.105,.026);
   g.lashTimer=.67;g.react=0;
   for(const e of g.eyes){e.blink=2;e.nextBlink=g.t+4;e.react=0}
-  beatAttempt();document.dispatchEvent(new CustomEvent('mira:action',{detail:'blink'}))
+  beatAttempt();emitMiraAction('blink')
  }
  if(g.event?.type==='wind'){
   g.event=null;g.blocks++;streak(15);finishBonus();g.smile=1;
@@ -2268,7 +2269,7 @@ function impact(d){
  if(d.first&&d.eye===g.selected&&(g.held||holdingKey))g.release=true;
  if(!g.hits&&!d.star&&was>91)line('happy');
  else if(!d.star&&was>=30&&was<73&&g.wet>=76)line('happy');
- g.hits++;e.shine=1;e.react=.17;document.dispatchEvent(new CustomEvent('mira:action',{detail:'drop'}));
+ g.hits++;e.shine=1;e.react=.17;emitMiraAction('drop');
  tone(380,1100,.2,.05);tone(677,1160,.26,.022,.04);
  if(!reduced.matches)g.particles.push({type:'ring',eye:d.eye,x,y,vx:0,vy:0,age:0,life:.46});
  pop(x,y,'bead',8,d.eye);if(plus>=1)label(x-67,y-30,'+'+round(plus)+'%','#98ffff',d.eye);
@@ -2480,7 +2481,7 @@ function rest(dt){
    for(const e of g.eyes){e.nextBlink=g.t+4;e.shine=1;e.blink=2}
    g.smile=.85;g.nextDust=max(g.nextDust,g.elapsed+4);g.nextEvent=max(g.nextEvent,g.elapsed+3);
    if(g.quest?.kind==='eclipse'){g.quest.start=g.elapsed;g.quest.step=0;g.quest.beat=-1}
-   syncTools();chord([523,659,784]);say('Глазик отдохнул!');document.dispatchEvent(new CustomEvent('mira:action',{detail:'rest'}))
+   syncTools();chord([523,659,784]);say('Глазик отдохнул!');emitMiraAction('rest')
  }
 }
 function tick(dt,update=true){
