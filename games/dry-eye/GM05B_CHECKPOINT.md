@@ -1,0 +1,2 @@
+# GM05B
+Baseline GM05A CI 51568023133 success. Added desktop/mobile live Mira state browser test 4c83401a527a153db4224a8d57b58cc7650df818 and workflow d19009a5b36aac90b0a3bd20186fc656fc655e99. Tests cover initial state, drying sync, focus navigation, panel closure, absence of page errors. Observer disconnection not directly instrumented. New CI pending. No facial assets or 3D model created; visual reactions deferred. Main untouched. FIELD NOT TESTED.
