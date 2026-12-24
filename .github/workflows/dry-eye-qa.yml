@@ -46,11 +46,19 @@ jobs:
       - name: Package tested runtime
         run: |
           mkdir -p dist/runtime
-          cp -a games/dry-eye/. dist/runtime/
-          rm -rf dist/runtime/tests
-          find dist/runtime -name '*CHECKPOINT.md' -delete
+          # GM08O.2 checkpoint: exact runtime allowlist derived from GM08M package.
+          # Never copy whole directories or follow symbolic links.
+          files=(index.html engine/tear-film.js engine/mira-view.js engine/character-renderer.js Nunito-OFL.txt)
+          for file in "${files[@]}"; do
+            src="games/dry-eye/$file"
+            test -f "$src" && test ! -L "$src" && test "$(realpath "$src")" = "$(realpath games/dry-eye)/$file" || exit 1
+            install -D -m 644 "$src" "dist/runtime/$file"
+          done
+          printf '%s\n' "${files[@]}" START.txt | LC_ALL=C sort > dist/allowed-files.txt
           printf '%s\n' 'Open index.html in Chromium. For Mira open index.html?level=1&free=1&view=mira and import the separately supplied WebP assets together. Original Mira assets are not included.' > dist/runtime/START.txt
-          (cd dist/runtime && zip -qr ../Dry-Eye-Beta.zip .)
+          (cd dist/runtime && zip -q ../Dry-Eye-Beta.zip $(cat ../allowed-files.txt))
+          unzip -Z1 dist/Dry-Eye-Beta.zip | LC_ALL=C sort > dist/actual-files.txt
+          diff -u dist/allowed-files.txt dist/actual-files.txt
           (cd dist && sha256sum Dry-Eye-Beta.zip > SHA256.txt && unzip -t Dry-Eye-Beta.zip)
       - uses: actions/setup-node@v4
         with:
