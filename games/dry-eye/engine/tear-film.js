@@ -1,0 +1,5 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TearFilm=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
+const clamp=n=>Math.max(0,Math.min(100,n));
+function create(){return {wet:100,stability:100,irritation:0};}
+function step(s,dt,action='idle'){if(!Number.isFinite(dt)||dt<0||dt>60)throw new RangeError('dt');if(!['idle','blink','drop','rest'].includes(action))throw new RangeError('action');let {wet,stability,irritation}=s;if(![wet,stability,irritation].every(Number.isFinite))throw new TypeError('state');wet=clamp(wet-dt*(action==='rest'?.08:.35));stability=clamp(stability-dt*(action==='rest'?.12:.65));if(action==='blink'){wet=clamp(wet+2);stability=clamp(stability+12);}if(action==='drop'){wet=clamp(wet+18);stability=clamp(stability+8);}irritation=clamp(irritation+dt*((100-Math.min(wet,stability))*.015-.35));return {wet,stability,irritation};}
+return {create,step};});
