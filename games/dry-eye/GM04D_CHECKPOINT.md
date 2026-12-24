@@ -1,0 +1,3 @@
+# GM04D — Character QA GREEN
+Tested commit 121f66dcd1849e463add2ea0cfdf5c76a0d331a7. Run https://github.com/Vutovk31/Games3103/actions/runs/51553860282 SUCCESS.
+Regression job 159332159667: 33/33 canonical and 33/33 legacy entrypoint (same suite), zero failures/skips. Browser job 159332159164: 8/8 startup, HTTP routing PASS, character smoke PASS desktop 1440x900 and mobile 390x844. Synthetic PNG fixture only; original WebP, full gameplay and real devices NOT TESTED. No defects reproduced; no runtime edits. Main unchanged. Next GM04E: functional animation with reduced motion and authorized asset loading; preserve local fallback and existing characters. No FIELD PASS.
