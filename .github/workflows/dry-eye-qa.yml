@@ -35,3 +35,4 @@ jobs:
       - run: node games/dry-eye/tests/gameplay-loop.cjs
 
       - run: node games/dry-eye/tests/mira-state.cjs
+      - run: node games/dry-eye/tests/mira-view.cjs
