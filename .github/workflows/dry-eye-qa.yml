@@ -33,3 +33,5 @@ jobs:
       - run: node games/dry-eye/tests/character-smoke.cjs
 
       - run: node games/dry-eye/tests/gameplay-loop.cjs
+
+      - run: node games/dry-eye/tests/mira-state.cjs
