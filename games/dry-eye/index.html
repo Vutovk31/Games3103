@@ -634,6 +634,7 @@ h1{font-size:inherit;width:min(18.5em,24vw);transform:rotate(-4deg);margin-left:
 </dialog>
 
 </main>
+<script src="engine/tear-film.js"></script>
 <script>
 (()=>{'use strict';
 // Все координаты модели заданы относительно центра глаза, в том числе области касания.
@@ -1994,7 +1995,7 @@ function showQuest(c,e,t){
 
 function newGame(level=1,free=false,carry=0,demo=false){
  const eyes=hero(level).layout.map((_,id)=>({
-   id,wet:100,open:1,lids:lids(1),gx:0,gy:-6,blink:10,nextBlink:3.6+(level===2?0:id*.7),
+   id,wet:100,film:window.TearFilm?.create(),open:1,lids:lids(1),gx:0,gy:-6,blink:10,nextBlink:3.6+(level===2?0:id*.7),
    react:0,double:false,shine:0,smile:0,combed:0
  }));
  g={t:0,level,free,carry,eyes,selected:0,elapsed:0,started:false,over:false,paused:false,won:false,
@@ -2153,6 +2154,8 @@ function syncTools(){
 }
 function put(id,value){const e=$(id);if(e.textContent!==String(value))e.textContent=String(value)}
 function updateUI(){
+ const film=g.eyes[g.selected]?.film;
+ if(film){let info=document.getElementById('tear-film-status');if(!info){info=document.createElement('div');info.id='tear-film-status';info.style.cssText='position:fixed;bottom:4px;left:8px;z-index:5;font:12px system-ui;color:inherit;pointer-events:none';document.body.append(info);}info.textContent='Плёнка: '+Math.round(film.stability)+'% · Раздражение: '+Math.round(film.irritation)+'%';}
  const value=g.wet>0?max(1,Math.ceil(g.wet-1e-7)):0;
  const time=clock(secondsLeft(g.wet));
  if($('clock').textContent!==time){
@@ -2230,7 +2233,7 @@ function label(x,y,text,color='#98ffff',eye=g.selected){
 }
 function hydrate(amount,i=g.selected){
  const e=g.eyes[i],before=g.wet,was=e.wet;
- e.wet=min(100,was+amount);afterRelief(before);
+ e.wet=min(100,was+amount);if(e.film){const f=window.TearFilm.step({...e.film,wet:was},0,amount===2?'blink':'drop');e.film={...f,wet:e.wet};}afterRelief(before);
  if(e.wet===100&&(g.held||holdingKey)&&i===g.selected)g.release=true;
  if(e.wet===100&&was<99){
   if(g.t-g.fullAt>8&&!g.quest){
@@ -2495,7 +2498,9 @@ function tick(dt,update=true){
  if(g.started&&!g.won){
    g.elapsed+=dt;
    if(g.cool>0){g.cool=max(0,g.cool-dt);if(g.cool===0)syncTools()}
-   if(g.sleep>0)rest(dt);else drain(dt);
+   const resting=g.sleep>0;
+   if(resting)rest(dt);else drain(dt);
+   if(!g.demo)for(const e of g.eyes)if(e.film){const f=window.TearFilm.step({...e.film,wet:e.wet},dt,resting?'rest':'idle');e.film={...f,wet:e.wet};}
    if(g.over)return
  }
  if(t>=g.lookAt){
