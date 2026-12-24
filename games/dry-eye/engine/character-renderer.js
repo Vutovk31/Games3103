@@ -8,11 +8,17 @@ const image=document.createElement('img');image.alt='Портрет Миры';im
 const status=document.createElement('p');status.textContent='Выберите локальный портрет Миры';
 const input=document.createElement('input');input.type='file';input.accept='image/webp,image/png,image/jpeg';input.setAttribute('aria-label','Локальный портрет Миры');input.style.width='100%';
 const close=document.createElement('button');close.textContent='Закрыть';
-let url=null;
+let url=null, closed=false, animations=[];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function stop(){animations.forEach(a=>a.cancel());animations=[];}
+function animate(){stop();if(closed||image.hidden||motion.matches||!image.animate)return;animations.push(image.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-1px) scale(1.015)'},{transform:'translateY(0) scale(1)'}],{duration:4600,iterations:Infinity,easing:'ease-in-out'}));animations.push(image.animate([{filter:'brightness(1)'},{filter:'brightness(1.045)'},{filter:'brightness(1)'}],{duration:7100,iterations:Infinity,easing:'ease-in-out'}));}
+motion.addEventListener('change',animate);
 function release(){if(url)URL.revokeObjectURL(url);url=null;}
-input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;if(!['image/webp','image/png','image/jpeg'].includes(f.type)||f.size>5*1024*1024){status.textContent='Недопустимый формат или размер';return;}release();url=URL.createObjectURL(f);image.src=url;});
-image.addEventListener('load',()=>{image.hidden=false;status.textContent='Локальный портрет';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&image.animate)image.animate([{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:240});});
-image.addEventListener('error',()=>{image.hidden=true;status.textContent='Не удалось загрузить портрет';release();});
-close.addEventListener('click',()=>{release();panel.remove();});
+input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;if(!['image/webp','image/png','image/jpeg'].includes(f.type)||f.size>5*1024*1024){status.textContent='Недопустимый формат или размер';return;}stop();release();url=URL.createObjectURL(f);image.src=url;});
+image.addEventListener('load',()=>{image.hidden=false;status.textContent=url?'Локальный портрет':'Мира AV-01';animate();});
+image.addEventListener('error',()=>{stop();image.hidden=true;status.textContent=url?'Не удалось загрузить портрет':'Выберите локальный портрет Миры';release();});
+close.addEventListener('click',()=>{closed=true;stop();motion.removeEventListener('change',animate);release();panel.remove();});
 panel.append(label,image,status,input,close);document.body.append(panel);
+// Only a same-origin, explicitly deployed asset is eligible for automatic loading.
+if(location.protocol==='https:'||location.protocol==='http:')image.src=new URL('assets/Mira_AV01_portrait.webp',location.href).href;
 })();
