@@ -86,6 +86,10 @@ jobs:
               const readyMs=Date.now()-start;
               assert.equal(await page.locator('#meter').getAttribute('aria-valuenow'),'100');
               const perf=await page.evaluate(()=>new Promise(resolve=>{const begin=performance.now();let frames=0;function tick(t){frames++;if(t-begin>=2000)resolve({fps:frames*1000/(t-begin),width:document.documentElement.scrollWidth,viewport:innerWidth});else requestAnimationFrame(tick);}requestAnimationFrame(tick);}));
+              // GM08O release gate: CI thresholds, not physical-device guarantees.
+              assert.ok(readyMs<=3000,'Runtime readiness exceeds 3000 ms: '+readyMs);
+              assert.ok(Number.isFinite(perf.fps)&&perf.fps>=30,'Frame callback rate below 30 Hz: '+perf.fps);
+              assert.ok(perf.width<=perf.viewport,'Horizontal overflow: '+(perf.width-perf.viewport)+' px');
               assert.deepEqual(errors,[]);
               console.log('GM08N PACKAGED HTTP PASS',JSON.stringify({viewport,readyMs,...perf}));
               await page.close();
