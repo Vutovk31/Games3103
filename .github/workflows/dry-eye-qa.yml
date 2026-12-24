@@ -52,6 +52,46 @@ jobs:
           printf '%s\n' 'Open index.html in Chromium. For Mira open index.html?level=1&free=1&view=mira and import the separately supplied WebP assets together. Original Mira assets are not included.' > dist/runtime/START.txt
           (cd dist/runtime && zip -qr ../Dry-Eye-Beta.zip .)
           (cd dist && sha256sum Dry-Eye-Beta.zip > SHA256.txt && unzip -t Dry-Eye-Beta.zip)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: GM08N packaged HTTP runtime and performance
+        run: |
+          mkdir -p dist/unpacked
+          unzip -q dist/Dry-Eye-Beta.zip -d dist/unpacked
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+          const root=path.resolve('dist/unpacked');
+          const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.json':'application/json'};
+          const server=http.createServer((req,res)=>{
+            const p=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+            if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}
+            res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(res);
+          });
+          (async()=>{let browser;try{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            browser=await chromium.launch();
+            for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+              const page=await browser.newPage({viewport});const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('requestfailed',r=>errors.push(r.url()+' '+r.failure()?.errorText));
+              page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+              const start=Date.now();
+              await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?level=1&free=1');
+              await page.locator('#meter').waitFor({state:'attached'});
+              const readyMs=Date.now()-start;
+              assert.equal(await page.locator('#meter').getAttribute('aria-valuenow'),'100');
+              const perf=await page.evaluate(()=>new Promise(resolve=>{const begin=performance.now();let frames=0;function tick(t){frames++;if(t-begin>=2000)resolve({fps:frames*1000/(t-begin),width:document.documentElement.scrollWidth,viewport:innerWidth});else requestAnimationFrame(tick);}requestAnimationFrame(tick);}));
+              assert.deepEqual(errors,[]);
+              console.log('GM08N PACKAGED HTTP PASS',JSON.stringify({viewport,readyMs,...perf}));
+              await page.close();
+            }
+          }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
       - uses: actions/upload-artifact@v4
         with:
           name: Dry-Eye-Beta
