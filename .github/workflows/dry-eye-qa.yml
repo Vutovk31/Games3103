@@ -141,3 +141,15 @@ jobs:
             dist/Dry-Eye-Beta.zip
             dist/SHA256.txt
           if-no-files-found: error
+      # GM08P.1: stage only the exact ZIP already exercised by Chromium.
+      # No deployment or Pages settings changes in this checkpoint.
+      - name: Verify Pages staging contents
+        run: |
+          test -d dist/unpacked
+          test -z "$(find dist/unpacked -type l -print)"
+          (cd dist/unpacked && find . -type f -printf '%P\n' | LC_ALL=C sort) > dist/pages-files.txt
+          diff -u dist/allowed-files.txt dist/pages-files.txt
+          (cd dist && sha256sum -c SHA256.txt)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/unpacked
