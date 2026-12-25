@@ -2237,7 +2237,7 @@ function label(x,y,text,color='#98ffff',eye=g.selected){
 }
 function hydrate(amount,i=g.selected,action='idle'){
  const e=g.eyes[i],before=g.wet,was=e.wet;
- e.wet=min(100,was+amount);if(e.film){const f=window.TearFilm.step({...e.film,wet:was},0,action);e.film={...f,wet:e.wet};}afterRelief(before);
+ e.wet=min(100,was+amount);if(e.film){const f=window.TearFilm.step({...e.film,wet:was},0,action);e.film={...f,wet:e.wet,irritation:g.care?max(0,f.irritation-(action==='drop'?10:action==='blink'?3:0)):f.irritation};}afterRelief(before);
  if(e.wet===100&&(g.held||holdingKey)&&i===g.selected)g.release=true;
  if(e.wet===100&&was<99){
   if(g.t-g.fullAt>8&&!g.quest){
