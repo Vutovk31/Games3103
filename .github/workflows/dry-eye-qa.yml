@@ -153,3 +153,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/unpacked
+  # GM08P.3 checkpoint: explicit manual deployment only; all QA gates required.
+  deploy-pages:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/games/dry-eye-recovery'
+    needs: [regression, browser, package-beta]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: dry-eye-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy verified runtime
+        id: deployment
+        uses: actions/deploy-pages@v4
