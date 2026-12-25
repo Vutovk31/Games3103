@@ -26,10 +26,10 @@ const img=stage.locator('img');await page.waitForFunction(()=>document.querySele
 assert.equal(await img.getAttribute('src'),assets['Mira_front.webp']);
 for(const [name,url] of Object.entries(assets)){await stage.locator('button[data-file="'+name+'"]').click();assert.equal(await img.getAttribute('src'),url);await page.waitForFunction(()=>{const i=document.querySelector('section[aria-label="Игровой экран Миры"] img');return i.complete&&i.naturalWidth>0});}
 await stage.getByRole('slider').fill('2');assert.equal(await stage.getByRole('slider').inputValue(),'2');await stage.getByRole('button',{name:'Сбросить приближение'}).click();assert.equal(await stage.getByRole('slider').inputValue(),'1');
-await page.keyboard.press('Digit4');await page.waitForFunction(()=>document.querySelector('section[aria-label="Игровой экран Миры"]').dataset.action==='blink');
+await stage.getByRole('button',{name:'Моргнуть',exact:true}).click();await page.waitForFunction(()=>document.querySelector('section[aria-label="Игровой экран Миры"]').dataset.action==='blink');
 await page.waitForFunction(()=>Number(document.querySelector('section[aria-label="Игровой экран Миры"] svg ellipse').getAttribute('opacity'))>.02);
 const before=Number(await stage.locator('svg ellipse').first().getAttribute('opacity'));
-await page.keyboard.press('KeyQ');await page.waitForFunction(()=>document.querySelector('section[aria-label="Игровой экран Миры"]').dataset.action==='drop');await page.waitForFunction(b=>Number(document.querySelector('section[aria-label="Игровой экран Миры"] svg ellipse').getAttribute('opacity'))<b,before);
-await page.keyboard.press('Escape');await page.locator('#again').click();assert.equal(await page.locator('#meter').getAttribute('aria-valuenow'),'100');assert.deepEqual(errors,[]);await page.close();console.log('GM08K SYNTHETIC ZERO CONFIG PASS',viewport);
+await stage.getByRole('button',{name:'Закапать',exact:true}).click();await page.waitForFunction(()=>document.querySelector('section[aria-label="Игровой экран Миры"]').dataset.action==='drop');await page.waitForFunction(b=>Number(document.querySelector('section[aria-label="Игровой экран Миры"] svg ellipse').getAttribute('opacity'))<b,before);
+await stage.getByRole('button',{name:'Пауза',exact:true}).click();await page.locator('#again').click();assert.equal(await page.locator('#meter').getAttribute('aria-valuenow'),'100');assert.deepEqual(errors,[]);await page.close();console.log('GM08K SYNTHETIC ZERO CONFIG PASS',viewport);console.log('GM09B DIRECT CONTROLS PASS',viewport);
 }
 }finally{if(browser)await browser.close();fs.rmSync(dir,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});
