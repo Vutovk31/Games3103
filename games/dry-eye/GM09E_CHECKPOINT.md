@@ -1,0 +1,2 @@
+# GM09E — 2.5D CI release gate
+2026-12-25. Runtime commit 11b3c5b5b8e17b60f0b0e60bbaf22ffd0ab75b50. Run 51758739683: regression, browser, package-beta SUCCESS. Browser job 160008668232 confirms natural care win desktop 1440x900 and mobile 390x844. Artifact 17837324070 downloaded; outer ZIP SHA256 eb220cac4a450200c3c579c5d872aa1b64798096ff5d1041a5448f20793552dd verified. Original Mira assets not included; synthetic CI only. Pages deployment skipped. FIELD PASS not tested. 2.5D gameplay CI gate closed; next Living Human 1.1, preserve baseline. Main unchanged.
