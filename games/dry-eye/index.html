@@ -2008,7 +2008,7 @@ function newGame(level=1,free=false,carry=0,demo=false){
    lashTimer:0,blinkBonus:0,demo,scold:0,nextTalk:0,speaking:0,warned:new Set(),mood:null,particles:[],falling:[],notice:0,
    sleep:0,cool:0,held:false,untilDrop:0,comb:[],coverage:new Set(),lastBrush:null,keyboardComb:null,
    lastBest:high,fullAt:-100,release:false,lastTick:0};
- if(!demo&&free&&level===1&&new URLSearchParams(location.search).get('care')==='1'){g.care=true;g.nextEvent=Infinity;g.nextDust=Infinity;for(const e of eyes){e.wet=35;if(e.film)e.film={...e.film,wet:35,stability:40,irritation:65};}}
+ if(!demo&&free&&level===1&&typeof URLSearchParams==='function'&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('care')==='1'){g.care=true;g.nextEvent=Infinity;g.nextDust=Infinity;for(const e of eyes){e.wet=35;if(e.film)e.film={...e.film,wet:35,stability:40,irritation:65};}}
  pointer.last=-200;pointer.over=false;resetPress();vanish();
  positionScene();syncTools();updateUI();audioUI();syncVoiceSwitch()
 }
