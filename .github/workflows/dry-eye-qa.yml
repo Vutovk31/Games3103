@@ -60,6 +60,36 @@ jobs:
           unzip -Z1 dist/Dry-Eye-Beta.zip | LC_ALL=C sort > dist/actual-files.txt
           diff -u dist/allowed-files.txt dist/actual-files.txt
           (cd dist && sha256sum Dry-Eye-Beta.zip > SHA256.txt && unzip -t Dry-Eye-Beta.zip)
+      - name: GM08O.3 negative packaging tests
+        run: |
+          # Exercise the exact production packaging step in isolated fixtures.
+          python3 - <<'PY'
+          import pathlib, subprocess, tempfile, shutil, zipfile
+          workflow = pathlib.Path('.github/workflows/dry-eye-qa.yml').read_text()
+          block = workflow.split('      - name: Package tested runtime\n        run: |\n', 1)[1].split('\n      - ', 1)[0]
+          script = '\n'.join(line[10:] for line in block.splitlines())
+          source = pathlib.Path('games/dry-eye').resolve()
+          with tempfile.TemporaryDirectory() as tmp:
+              root = pathlib.Path(tmp)
+              game = root / 'games/dry-eye'
+              for name in ('index.html', 'engine/tear-film.js', 'engine/mira-view.js', 'engine/character-renderer.js', 'Nunito-OFL.txt'):
+                  dest = game / name
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(source / name, dest)
+              (game / 'private-sentinel.webp').write_text('SYNTHETIC PRIVATE TEST')
+              subprocess.run(['bash', '-euo', 'pipefail', '-c', script], cwd=root, check=True)
+              with zipfile.ZipFile(root / 'dist/Dry-Eye-Beta.zip') as archive:
+                  assert 'private-sentinel.webp' not in archive.namelist()
+              print('PASS: unlisted synthetic file excluded')
+              shutil.rmtree(root / 'dist')
+              target = game / 'engine/mira-view.js'
+              target.unlink()
+              target.symlink_to(game / 'private-sentinel.webp')
+              result = subprocess.run(['bash', '-euo', 'pipefail', '-c', script], cwd=root)
+              assert result.returncode != 0
+              assert not (root / 'dist/Dry-Eye-Beta.zip').exists()
+              print('PASS: symlink rejected before ZIP creation')
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
