@@ -2008,6 +2008,7 @@ function newGame(level=1,free=false,carry=0,demo=false){
    lashTimer:0,blinkBonus:0,demo,scold:0,nextTalk:0,speaking:0,warned:new Set(),mood:null,particles:[],falling:[],notice:0,
    sleep:0,cool:0,held:false,untilDrop:0,comb:[],coverage:new Set(),lastBrush:null,keyboardComb:null,
    lastBest:high,fullAt:-100,release:false,lastTick:0};
+ if(!demo&&free&&level===1&&new URLSearchParams(location.search).get('care')==='1'){g.care=true;g.nextEvent=Infinity;g.nextDust=Infinity;for(const e of eyes){e.wet=35;if(e.film)e.film={...e.film,wet:35,stability:40,irritation:65};}}
  pointer.last=-200;pointer.over=false;resetPress();vanish();
  positionScene();syncTools();updateUI();audioUI();syncVoiceSwitch()
 }
@@ -2044,12 +2045,13 @@ function openDialog(kind){
  $('again').hidden=!end&&(!g.started||help||pick);$('resume').hidden=end;
  put('resume',help?'Понятно':g.started?'Продолжить':'К игре');
  put('again',over?'Ещё раз':won?'Повторить':'Начать заново');
- $('nextLevel').hidden=!won;
+ if(g.care&&won){put('title','Комфорт Миры восстановлен');put('winText','Цель ухода достигнута!');}
+ $('nextLevel').hidden=!won||!!g.care;
  put('nextLevel',g.level===4?'С начала':'Дальше →');
  $('mapLink').hidden=help||pick||end;
  modal.classList.toggle('over',end);
  if(!modal.open)modal.showModal();
- (won?$('nextLevel'):over?$('again'):$('resume')).focus({preventScroll:true});modal.scrollTop=0;
+ (won&&!g.care?$('nextLevel'):end?$('again'):$('resume')).focus({preventScroll:true});modal.scrollTop=0;
 }
 function returnToGame(restart=false){
  if((g.over||g.won)&&!restart)return;
@@ -2504,6 +2506,7 @@ function tick(dt,update=true){
    if(resting)rest(dt);else drain(dt);
    if(!g.demo)for(const e of g.eyes)if(e.film){const f=window.TearFilm.step({...e.film,wet:e.wet},dt,resting?'rest':'idle');e.film={...f,wet:e.wet};}
    if(g.over)return
+   if(g.care&&g.eyes.every(e=>e.wet>=85&&e.film?.stability>=80&&e.film?.irritation<=15)){g.won=true;g.endAt=g.t+0.8;g.smile=1;emitMiraAction('success');}
  }
  if(t>=g.lookAt){
    g.lookAt=t+1.5+Math.random()*3.45;
